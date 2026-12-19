@@ -20,7 +20,8 @@ Setup stage. The rules, decisions and agent setup are in place; app code comes n
 ## Working with AI agents
 Every AI tool starts at [`AGENTS.md`](AGENTS.md). Decisions in
 [`docs/decisions.md`](docs/decisions.md) are locked; tools follow them instead of
-re-deciding.
+re-deciding. Every change reaches `main` through a pull request: see
+[`docs/workflow.md`](docs/workflow.md).
 
 ## Stack
 Next.js 16, NestJS, PostgreSQL (Supabase), Prisma, pnpm, Vercel.
