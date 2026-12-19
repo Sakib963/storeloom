@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Builds and caches
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Test output
+playwright-report/
+test-results/
+
+# Env files: only the example is committed
+.env
+.env.*
+!.env.example
+
+# Claude Code temporary worktrees and personal settings
+.claude/worktrees/
+.claude/settings.local.json
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log

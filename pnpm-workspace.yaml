@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain safeguards (D-031, D-033).
+# New versions wait 7 days before they can be installed. Urgent security fixes go in only
+# with the user's approval, through minimumReleaseAgeExclude.
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude: []
+# Refuse a version whose publishing trust dropped compared with earlier releases.
+trustPolicy: no-downgrade
+# Dependencies may not pull code from git URLs or tarballs.
+blockExoticSubdeps: true
+# Install fails if a dependency wants to run a build script that is not approved below.
+strictDepBuilds: true
+allowBuilds: {}

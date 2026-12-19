@@ -1,0 +1,14 @@
+{
+  "name": "storeloom",
+  "private": true,
+  "description": "Config-driven commerce platform: Next.js storefronts and admin on one NestJS API. First shop: Celora.",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:repo": "node scripts/check-agent-docs.mjs && node scripts/sync-skills.mjs --check",
+    "check:affected": "pnpm --filter \"...[origin/main]\" --if-present run lint && pnpm --filter \"...[origin/main]\" --if-present run typecheck && pnpm --filter \"...[origin/main]\" --if-present run test",
+    "skills:sync": "node scripts/sync-skills.mjs"
+  }
+}

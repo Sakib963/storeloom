@@ -1,0 +1,7 @@
+# Real env files stay out of AI context. .env.example stays readable.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
