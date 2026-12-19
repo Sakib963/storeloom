@@ -24,3 +24,6 @@ re-deciding.
 
 ## Stack
 Next.js 16, NestJS, PostgreSQL (Supabase), Prisma, pnpm, Vercel.
+
+## Licence
+MIT. Demo images keep their own licences.

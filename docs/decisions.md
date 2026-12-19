@@ -61,3 +61,6 @@ D-040 | 2026-12-20 | Same result with any AI: rules live in repo Markdown; tool 
 D-041 | 2026-12-20 | Agents never touch real .env files; only .env.example. | AS
 D-042 | 2026-12-20 | Roles: Tech Lead (main session), UI/UX Designer, Frontend Developer, Backend Developer, QA Engineer, UX Copywriter, Code Reviewer. | AS
 D-043 | 2026-12-20 | Skills live once in `.agents/skills/`, mirrored to `.claude/skills/` by `pnpm skills:sync`; CI fails if they differ. Outside skills enter only after the security gate. | AS
+
+## Licence
+D-044 | 2026-12-20 | Code licensed MIT. Demo images keep their own licences. | user
