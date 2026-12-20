@@ -1,7 +1,9 @@
+import { shop } from '@storeloom/config';
+
 export default function OverviewPage() {
   return (
     <main>
-      <h1>Storeloom admin</h1>
+      <h1>{shop.name} admin</h1>
     </main>
   );
 }

@@ -1,7 +1,9 @@
+import { shop } from '@storeloom/config';
+
 export default function HomePage() {
   return (
     <main>
-      <h1>Storeloom storefront</h1>
+      <h1>{shop.name}</h1>
     </main>
   );
 }
