@@ -37,6 +37,9 @@ The PR title becomes the commit on `main` (squash merge), so it matters most.
 | No bypassing, no force push, no deletion | Applies to admins too |
 
 ## For AI agents
+- **Plan first (D-051).** A new feature starts with its tasks in `docs/plan.md`, marked
+  `proposed`, and the user's yes. Then take tasks in order, mark each `doing`, `review` and `done`,
+  and stop after two or three. Work that is not in the plan needs a new line there first.
 - **Show before commit (D-050).** When the work is done and the checks pass, stop and send one
   short message: the goal, what changed, what to look at, and what is not done yet. End by asking
   for a yes. Commit, push and open the PR only after it. One yes covers all three for that change;

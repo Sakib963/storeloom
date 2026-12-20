@@ -31,4 +31,6 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 ## Rules
 - Never put secrets, tokens or env values in the handoff.
 - Decisions go in `docs/decisions.md`, not here. Link the decision ID if relevant.
+- Update the status of each task you worked on in `docs/plan.md`. The handoff's Next list
+  points to the next open tasks there.
 - If a check failed and is still failing, say which one and why.
