@@ -23,6 +23,8 @@ Next.js 16 differs from older versions: before using one of its APIs, read the g
 ## Content
 - All customer-facing text goes through the translation layer (English only for now) and is
   written or reviewed by the UX Copywriter role, following `docs/copy.md`.
+- Text lives in `messages/en-US.json` and is read with next-intl: `useTranslations` in
+  components, `getTranslations` in async server code. Keys are typed in `i18n/types.d.ts`.
 - Shop name, contact details, policies and SEO defaults come from the business config.
   Never hardcode them.
 - Images: `next/image` with width and height or an aspect ratio, allowed widths only.

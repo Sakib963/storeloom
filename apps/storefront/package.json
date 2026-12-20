@@ -15,6 +15,7 @@
     "@storeloom/config": "workspace:*",
     "@storeloom/ui": "workspace:*",
     "next": "16.5.2",
+    "next-intl": "4.17.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
