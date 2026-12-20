@@ -7,7 +7,7 @@ These rules apply to every tool (Claude, Codex, Gemini, Cursor, Antigravity, Ope
 ## Start here, every session
 1. Read `docs/agent/project.md`. If it says `status: new`, run onboarding (steps in that file)
    before anything else. Never run onboarding when it says `status: ready`.
-2. Read `docs/decisions.md` and `docs/handoff.md`.
+2. Read `docs/decisions.md`, `docs/handoff.md` and `docs/plan.md`.
 3. Working inside an app or package? Its own `AGENTS.md` applies there too.
 4. Acting as a role (designer, frontend, backend, QA, copywriter, reviewer)? Read your entry in
    `docs/agent/roles.md` and load the skills it lists from `.agents/skills/` first.
@@ -33,6 +33,8 @@ These rules apply to every tool (Claude, Codex, Gemini, Cursor, Antigravity, Ope
 - **Client-side role checks are never security.** Every permission is enforced by the API.
 - **Never log** tokens, passwords, codes or request bodies.
 - **Small changes:** one concern per change, so each can be reviewed and reverted alone.
+- **Plan first:** before building a feature, write its tasks in `docs/plan.md` and get the
+  user's yes. A session does a moderate amount, usually two or three tasks, then stops (D-051).
 - **Show before commit:** finish the work, show the user the result, and wait for their yes
   before you commit, push or open a pull request (D-050). Steps: `docs/workflow.md`.
 - **Branches and PRs:** never push to `main`. Work on a branch, open a pull request, give the

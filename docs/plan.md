@@ -1,0 +1,73 @@
+# Plan
+
+The task list for every tool (D-051). Before any feature is built, its tasks are written here
+and the user says yes to them. Each task is one branch and one pull request. A session takes a
+moderate amount of work, usually two or three tasks, then writes the handoff and stops.
+
+Status: `proposed` (waiting for the user's yes), `open`, `doing`, `review` (PR open), `done`.
+
+## How a feature is built
+1. **UI first, with static data.** The screen is built to the approved design and shown to the
+   user. This is where we learn what the data must hold.
+2. **Data.** From the finished screens: the contract in `packages/contracts`, then the database
+   tables and their links to other features.
+3. **API.** Endpoints, permissions and audit entries, with tests.
+4. **Connect.** The screens swap their static data for the API.
+
+## Done
+| # | Task | Status |
+|---|---|---|
+| F1 | Design tokens and fonts in both apps | done (#6) |
+| F2 | Show the result before commit (D-050) | done (#7) |
+| F3 | Celora's shop config in `packages/config` | review (#8) |
+
+## Phase 1: Storefront homepage, static data
+Built from `home.html` in the mockups and the homepage order in `docs/design.md`. Products and
+photos are static files in the storefront until Phase 3 connects them.
+
+| # | Task | Status |
+|---|---|---|
+| H1 | English text layer (D-030); the package goes through the security gate | proposed |
+| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | proposed |
+| H3 | Header with the door logo, and the footer's links and small print | proposed |
+| H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | proposed |
+| H5 | Opening: the door into the C, under 3 s, once per visit, skippable | proposed |
+| H6 | New in: four across, two on phones, angle names that change the photo | proposed |
+| H7 | Shop by type: the large list that changes the photo and wall color | proposed |
+| H8 | What Celora stands for: the opening line and three sliding photos | proposed |
+| H9 | Footer doors that spell Celora, and the cookie strip | proposed |
+| H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | proposed |
+
+## Phase 2: Admin sign-in, roles and audit
+Every later change in the admin is made by a known person and written to the audit log (D-020).
+
+| # | Task | Status |
+|---|---|---|
+| A1 | Security gate for the admin UI kit (shadcn/ui, Base UI, Lucide, Sonner) (D-026) | proposed |
+| A2 | Admin shell, static: side menu, top bar, phone bottom bar, the four page states | proposed |
+| A3 | Sign-in screens, static: sign in, forgot password, no access | proposed |
+| A4 | Staff, roles and audit log screens, static | proposed |
+| A5 | Data: contracts and tables for staff, roles, permissions, sessions and audit log | proposed |
+| A6 | API: sign-in, refresh tokens, sign-out (D-021), fully tested (security gate for Prisma) | proposed |
+| A7 | API: roles, permission guard and the audit log writer (D-023), fully tested | proposed |
+| A8 | Connect: admin sign-in, staff, roles and audit screens to the API | proposed |
+
+## Phase 3: Product catalog
+| # | Task | Status |
+|---|---|---|
+| C1 | Admin product list and product form, static | proposed |
+| C2 | Data: contracts and tables for products, variants, photos, stock and types, from the homepage and admin screens | proposed |
+| C3 | API: product endpoints with permissions and audit entries | proposed |
+| C4 | Connect: admin products, then the homepage, to the API | proposed |
+
+## Later phases
+Each is broken into tasks here, and approved, before it starts.
+- Storefront catalog pages: shop, collections, product page.
+- Cart, checkout and order confirmation.
+- Orders in the admin, and order tracking.
+- Customer sign-in and my orders.
+- Support inbox.
+- Launch: policy pages, deploy.
+
+## Open questions
+- None blocking.
