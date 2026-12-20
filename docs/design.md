@@ -77,7 +77,7 @@ is never hidden until an animation runs. With reduced motion the rooms are a pla
   and Intent skills.
 
 ## Tokens
-Starting values from the approved mockups. They move to `packages/ui` when the UI is built.
+Approved values. In code they live in `packages/ui/tokens/`; change this table and those files together.
 
 | Storefront | Value | Admin | Value |
 |---|---|---|---|

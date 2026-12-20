@@ -1,0 +1,20 @@
+/* Admin portal tokens (D-048, D-049). Blue is for actions; other colors only ever mean a status. */
+@theme {
+  --color-*: initial;
+  --color-ink: #1c232c;
+  --color-soft: #5a6673;
+  --color-line: #e3e7eb;
+  --color-frame: #eceff1;
+  --color-panel: #ffffff;
+  --color-action: #2d5f8e;
+
+  --radius-*: initial;
+  --radius-control: 10px;
+  --radius-box: 14px;
+}
+
+/* Inline, because next/font sets this variable on <html>, not on :root in this file. */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+}

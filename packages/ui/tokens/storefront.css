@@ -1,0 +1,21 @@
+/* Celora storefront tokens (D-048, D-049). White and navy only: every other color is a room. */
+@theme {
+  --color-*: initial;
+  --color-ink: #16263a;
+  --color-soft: #506075;
+  --color-line: #d9dfe5;
+  --color-page: #ffffff;
+
+  /* Corners are square, so there is no radius to choose from. */
+  --radius-*: initial;
+
+  --ease-*: initial;
+  --ease-door: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Inline, because next/font sets these variables on <html>, not on :root in this file. */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-imbue), serif;
+}
