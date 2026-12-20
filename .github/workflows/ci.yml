@@ -50,5 +50,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint:root
       - run: pnpm check:affected
+      - run: pnpm --filter "./apps/*" run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
 
   # The bundle budget joins here once storefront pages exist (D-037).

@@ -9,6 +9,7 @@ build/
 coverage/
 .turbo/
 *.tsbuildinfo
+next-env.d.ts
 
 # Test output
 playwright-report/

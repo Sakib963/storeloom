@@ -6,6 +6,7 @@ const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 
 const sharedFiles = [
   'eslint.base.mjs',
+  'next.base.mjs',
   'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',

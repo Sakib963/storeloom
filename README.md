@@ -4,7 +4,19 @@ Config-driven commerce platform: Next.js storefronts and admin on one NestJS API
 First shop: Celora, an imaginary fashion label.
 
 ## Status
-Setup stage. The rules, decisions and agent setup are in place; app code comes next.
+Setup stage. The three apps run and are checked in CI, but have no shop features yet. Design
+comes next.
+
+## Run it
+Needs Node.js 24 and pnpm (the version in `package.json`).
+
+```
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Storefront: http://localhost:3000. Admin: http://localhost:3001. API:
+http://localhost:4000/api/health. No env file is needed yet.
 
 ## Layout
 | Path | What |

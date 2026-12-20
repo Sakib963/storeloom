@@ -42,6 +42,7 @@ and the Reviewer's approval.
 
 ## Commands
 - Install: `pnpm install --frozen-lockfile`
+- Run all three apps: `pnpm dev` (storefront 3000, admin 3001, API 4000)
 - Check only what changed: `pnpm check:affected` (lint, types, tests for changed packages
   and their dependents)
 - Repo hygiene: `pnpm check:repo`. Format: `pnpm format`. Root scripts: `pnpm lint:root`
