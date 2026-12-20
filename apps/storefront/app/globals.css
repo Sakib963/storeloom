@@ -1,1 +1,25 @@
 @import 'tailwindcss';
+@import '@storeloom/ui/tokens/storefront.css';
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page text-ink;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-light;
+  }
+
+  ::selection {
+    @apply bg-ink text-page;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-ink;
+  }
+}

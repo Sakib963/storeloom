@@ -215,6 +215,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@storeloom/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       next:
         specifier: 16.5.2
         version: 16.5.2(@babel/core@7.29.19)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -268,6 +271,9 @@ importers:
 
   apps/storefront:
     dependencies:
+      '@storeloom/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       next:
         specifier: 16.5.2
         version: 16.5.2(@babel/core@7.29.19)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -296,6 +302,8 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+
+  packages/ui: {}
 
 packages:
 

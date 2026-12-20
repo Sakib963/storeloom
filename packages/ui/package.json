@@ -1,0 +1,9 @@
+{
+  "name": "@storeloom/ui",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens/*.css": "./tokens/*.css"
+  }
+}
