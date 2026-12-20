@@ -1,0 +1,42 @@
+# Workflow: branches and pull requests
+
+`main` is protected on GitHub. Nobody, including the owner and any AI using the owner's
+account, can push to it directly. Every change reaches `main` through a pull request (PR).
+
+## The flow
+1. **Branch** from the latest `main`: `git switch main && git pull && git switch -c <branch>`.
+2. **Commit** small, focused changes on the branch.
+3. **Push** the branch: `git push -u origin <branch>`.
+4. **Open a PR** into `main` on GitHub. Fill in the template.
+5. **Checks run** automatically. All must be green before merging.
+6. **Review:** the owner (and optionally the Code Reviewer role) reads the diff. Fixes go on
+   the same branch; the PR updates itself. Every review comment must be resolved.
+7. **Merge** with "Squash and merge". The branch is deleted automatically.
+
+## Branch names
+`<type>/<short-description>`, lowercase with dashes. Types:
+- `feat/` new feature, `fix/` bug fix, `docs/` docs only, `chore/` tooling or config,
+  `refactor/` same behaviour, cleaner code, `test/` tests only.
+
+Example: `feat/storefront-hero`, `fix/cart-total-rounding`, `docs/workflow`.
+
+## Commit and PR titles
+Short, imperative, says what changes: "Add cart total rounding test", not "updates".
+The PR title becomes the commit on `main` (squash merge), so it matters most.
+
+## What GitHub enforces on `main`
+| Rule | Effect |
+|---|---|
+| Pull request required | No direct pushes |
+| Approvals: none required | The owner can merge their own PRs (solo project) |
+| Required checks: `Agent docs and skills`, `Secret scan (gitleaks)` | Red check blocks the merge; more checks join as the apps grow |
+| Branch must be up to date | Merge only after the branch includes the latest `main` |
+| Conversations resolved | Every review comment closed before merging |
+| Linear history, squash merge only | One clean commit per PR on `main` |
+| No bypassing, no force push, no deletion | Applies to admins too |
+
+## For AI agents
+- Never push to `main`. Never merge a PR yourself; the user merges.
+- One concern per branch and PR. Open the PR, give the user its link, and stop.
+- If `main` moved on, update the branch (`git pull origin main` on the branch) and push again.
+- When a check fails, fix the cause on the branch. Never disable a check.

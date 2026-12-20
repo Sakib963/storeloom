@@ -5,7 +5,8 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 ## Last session
 - Date: 2026-12-20
 - Tool and role: Claude (Tech Lead)
-- Done: repo starter files (agent rules, decisions, roles, skills, tool settings, CI); MIT licence (D-044).
+- Done: repo starter files, MIT licence (D-044), `main` protection set on GitHub and documented
+  in `docs/workflow.md` with a PR template (D-045).
 
 ## State
 - No app code yet. No dependencies installed.
@@ -17,4 +18,4 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 3. Design: mood board, then mockups of the storefront hero, product page and admin overview.
 
 ## Open questions for the user
-- None blocking. User to protect `main` in GitHub settings.
+- None blocking.
