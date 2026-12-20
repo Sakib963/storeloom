@@ -33,6 +33,8 @@ These rules apply to every tool (Claude, Codex, Gemini, Cursor, Antigravity, Ope
 - **Client-side role checks are never security.** Every permission is enforced by the API.
 - **Never log** tokens, passwords, codes or request bodies.
 - **Small changes:** one concern per change, so each can be reviewed and reverted alone.
+- **Show before commit:** finish the work, show the user the result, and wait for their yes
+  before you commit, push or open a pull request (D-050). Steps: `docs/workflow.md`.
 - **Branches and PRs:** never push to `main`. Work on a branch, open a pull request, give the
   user the link and stop. The user merges. Steps and naming: `docs/workflow.md`.
 

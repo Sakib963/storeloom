@@ -37,6 +37,14 @@ The PR title becomes the commit on `main` (squash merge), so it matters most.
 | No bypassing, no force push, no deletion | Applies to admins too |
 
 ## For AI agents
+- **Show before commit (D-050).** When the work is done and the checks pass, stop and send one
+  short message: the goal, what changed, what to look at, and what is not done yet. End by asking
+  for a yes. Commit, push and open the PR only after it. One yes covers all three for that change;
+  changes made after it need a new yes.
+- **Screens:** leave the app running, open the page in the user's browser and give the link. Say
+  plainly when there is little to see. **No screen:** name the files to read, or the result to check.
+- **Keep it cheap:** one look in the browser per change, only at the pages it touched. Use
+  `pnpm check:affected`, not full builds; CI builds the apps. Take screenshots only for layout work.
 - Never push to `main`. Never merge a PR yourself; the user merges.
 - One concern per branch and PR. Open the PR, give the user its link, and stop.
 - If `main` moved on, update the branch (`git pull origin main` on the branch) and push again.
