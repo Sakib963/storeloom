@@ -5,7 +5,8 @@ account, can push to it directly. Every change reaches `main` through a pull req
 
 ## The flow
 1. **Branch** from the latest `main`: `git switch main && git pull && git switch -c <branch>`.
-2. **Commit** small, focused changes on the branch.
+2. **Commit** small, focused changes on the branch. A git hook, set up by `pnpm install`,
+   checks format, lint and repo hygiene first. It also scans for secrets if `gitleaks` is installed.
 3. **Push** the branch: `git push -u origin <branch>`.
 4. **Open a PR** into `main` on GitHub. Fill in the template.
 5. **Checks run** automatically. All must be green before merging.
@@ -29,7 +30,7 @@ The PR title becomes the commit on `main` (squash merge), so it matters most.
 |---|---|
 | Pull request required | No direct pushes |
 | Approvals: none required | The owner can merge their own PRs (solo project) |
-| Required checks: `Agent docs and skills`, `Secret scan (gitleaks)` | Red check blocks the merge; more checks join as the apps grow |
+| Required checks: `Agent docs and skills`, `Secret scan (gitleaks)`, `Code quality` | Red check blocks the merge; more checks join as the apps grow |
 | Branch must be up to date | Merge only after the branch includes the latest `main` |
 | Conversations resolved | Every review comment closed before merging |
 | Linear history, squash merge only | One clean commit per PR on `main` |

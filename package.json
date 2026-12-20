@@ -5,11 +5,26 @@
   "description": "Config-driven commerce platform: Next.js storefronts and admin on one NestJS API. First shop: Celora.",
   "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
     "check:repo": "node scripts/check-agent-docs.mjs && node scripts/sync-skills.mjs --check",
-    "check:affected": "pnpm --filter \"...[origin/main]\" --if-present run lint && pnpm --filter \"...[origin/main]\" --if-present run typecheck && pnpm --filter \"...[origin/main]\" --if-present run test",
+    "check:affected": "node scripts/check-affected.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:root": "eslint scripts *.mjs",
     "skills:sync": "node scripts/sync-skills.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

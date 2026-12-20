@@ -44,7 +44,7 @@ and the Reviewer's approval.
 - Install: `pnpm install --frozen-lockfile`
 - Check only what changed: `pnpm check:affected` (lint, types, tests for changed packages
   and their dependents)
-- Repo hygiene: `pnpm check:repo`
+- Repo hygiene: `pnpm check:repo`. Format: `pnpm format`. Root scripts: `pnpm lint:root`
 - Local database: `docker compose up -d`
 
 ## Where work happens

@@ -1,3 +1,5 @@
+# LF everywhere, so Prettier and shell scripts behave the same on Windows, macOS and Linux.
+* text=auto eol=lf
 # Outside skills are kept byte for byte as reviewed, whatever core.autocrlf says. The impeccable
 # launcher also needs this: sh fails on CRLF, and cmd.exe breaks on LF-only batch files.
 .agents/skills/** text=auto eol=lf

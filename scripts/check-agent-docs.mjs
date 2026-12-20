@@ -26,10 +26,14 @@ for (const { file, max } of limits) {
 }
 
 // Git lists the files, so ignored ones (builds, real .env files) are never opened.
-const projectFiles = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
-  encoding: 'utf8',
-  maxBuffer: 64 * 1024 * 1024,
-})
+const projectFiles = execFileSync(
+  'git',
+  ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+  {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  },
+)
   .split('\0')
   .filter((file) => file && existsSync(file));
 const outsideSkill = /^\.(agents|claude)\/skills\/(?!storeloom-)/;

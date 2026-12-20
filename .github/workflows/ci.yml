@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
       # Plain Node scripts, no dependencies needed.
       - run: node scripts/check-agent-docs.mjs
       - run: node scripts/sync-skills.mjs --check
@@ -31,4 +31,24 @@ jobs:
       - name: Scan full history
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --verbose /repo
 
-  # Lint, type checks, affected tests and the bundle budget join here once the apps exist.
+  code-quality:
+    name: Code quality
+    # On main the pull request already passed, and there is no difference left to compare.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # The same version as packageManager in package.json.
+      - run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level high
+      - run: pnpm format:check
+      - run: pnpm lint:root
+      - run: pnpm check:affected
+
+  # The bundle budget joins here once storefront pages exist (D-037).

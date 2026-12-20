@@ -55,6 +55,7 @@ D-036 | 2026-12-20 | File size limit 300 lines, flexible: going over needs a lin
 D-037 | 2026-12-20 | Bundle budgets per storefront route, set at measured size plus 10% once pages exist. | AS
 D-038 | 2026-12-20 | Secret scanning with gitleaks on commit and in CI. | AS
 D-039 | 2026-12-20 | Docs site in `apps/docs` with Fumadocs, built right after the first deploy. | AS
+D-047 | 2026-12-20 | Node.js 24 is the minimum version, locally and in CI. | user
 
 ## Agents
 D-040 | 2026-12-20 | Same result with any AI: rules live in repo Markdown; tool files only point to AGENTS.md; checks enforce rules. | AS

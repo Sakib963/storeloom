@@ -1,0 +1,12 @@
+# Written by hand with their own line lengths, and copied skills must stay as reviewed.
+*.md
+.agents/
+.claude/
+.gemini/
+
+# Generated
+pnpm-lock.yaml
+.next/
+next-env.d.ts
+dist/
+coverage/
