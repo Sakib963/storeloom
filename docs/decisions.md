@@ -44,6 +44,8 @@ D-027 | 2026-12-20 | Storefront: mostly custom components; unstyled Base UI prim
 D-028 | 2026-12-20 | About 100 demo images from Pexels or Freepik, licence and source recorded; few image widths to fit Vercel's free image limit. | FD
 D-029 | 2026-12-20 | All customer-facing text goes through the copywriting skills and `docs/copy.md`. | FD
 D-030 | 2026-12-20 | i18n set up now, English only; RTL later. | AS
+D-048 | 2026-12-20 | Storefront direction is Color Rooms, and the admin stays calm and dense, both as in `docs/design.md`; approved from mockups, which ends the provisional status in D-025. | user
+D-049 | 2026-12-20 | Fonts: Imbue for storefront headlines and the logo, Hanken Grotesk for all other text; both from Google Fonts. | user
 
 ## Tooling and quality
 D-031 | 2026-12-20 | Package manager pnpm (version pinned in package.json); frozen lockfile; exact versions; 7-day wait for new versions except urgent security fixes. | AS
