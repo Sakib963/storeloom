@@ -70,6 +70,7 @@ D-044 | 2026-12-20 | Code licensed MIT. Demo images keep their own licences. | u
 
 ## Workflow
 D-045 | 2026-12-20 | `main` is protected: every change goes through a pull request with required checks, resolved conversations, squash merge only, no bypass. The user merges. | user
+D-050 | 2026-12-21 | Agents show the finished result and get the user's yes before they commit, push or open a pull request. | user
 
 ## Writing
 D-046 | 2026-12-20 | No em dashes in code, UI text, copy or docs; only outside skills may contain them. | user
