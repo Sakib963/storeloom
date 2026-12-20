@@ -10,6 +10,31 @@ owns this file and writes or reviews every customer-facing string.
 - Written with the copywriting and copy-editing skills; this file wins where they disagree.
 - No em dashes.
 
+## What Celora stands for
+Color takes nerve, and Celora is against playing it safe. The homepage says what the brand
+believes. How ordering works belongs beside the buy button, at checkout and in help.
+
 ## Voice
-To be defined with the user together with the design mood board. Until then, no voice rules
-are invented here.
+A confident friend with dry humor, who says the plain thing.
+- **Name something you can see.** "A lime green top can go to the dentist." Not "versatile".
+- **Short, whole sentences.** One joke per section at most, and never in prices, sizes, errors,
+  cookies, privacy or order updates. Those stay plain.
+- **Buttons say what happens.** "Add to bag", "See the coat", "Pick a size first."
+- **Only claims we can support.** No invented reviews, numbers, awards or scarcity.
+
+## Approved lines
+| Place | Text |
+|---|---|
+| Hero | Pick a color. Walk in. |
+| New products | New in, and none of it quiet |
+| Belief | The world has enough beige. |
+| Belief, three photos | Be seen first. / Wear it on a Tuesday. / One color, all the way. |
+| Product | Pink enough to find you in a crowd. |
+| Next products | Try the next room |
+| Footer | Stuck between two colors? Ask us. |
+| Under the buy button | Pay the courier in cash when it arrives. / Order without an account. / Send it back within 30 days with the tags on. |
+
+## Never
+- "It is not X, it is Y", lists of "no this, no that", or a question that answers itself.
+- Empty praise: elevate, timeless, effortless, must-have, curated.
+- Exclamation marks to add excitement.
