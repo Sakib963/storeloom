@@ -19,7 +19,8 @@ Status: `proposed` (waiting for the user's yes), `open`, `doing`, `review` (PR o
 |---|---|---|
 | F1 | Design tokens and fonts in both apps | done (#6) |
 | F2 | Show the result before commit (D-050) | done (#7) |
-| F3 | Celora's shop config in `packages/config` | review (#8) |
+| F3 | Celora's shop config in `packages/config` | done (#8) |
+| F4 | Task plan and the plan-first rule (D-051) | done (#9) |
 
 ## Phase 1: Storefront homepage, static data
 Built from `home.html` in the mockups and the homepage order in `docs/design.md`. Products and
@@ -27,16 +28,16 @@ photos are static files in the storefront until Phase 3 connects them.
 
 | # | Task | Status |
 |---|---|---|
-| H1 | English text layer (D-030); the package goes through the security gate | proposed |
-| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | proposed |
-| H3 | Header with the door logo, and the footer's links and small print | proposed |
-| H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | proposed |
-| H5 | Opening: the door into the C, under 3 s, once per visit, skippable | proposed |
-| H6 | New in: four across, two on phones, angle names that change the photo | proposed |
-| H7 | Shop by type: the large list that changes the photo and wall color | proposed |
-| H8 | What Celora stands for: the opening line and three sliding photos | proposed |
-| H9 | Footer doors that spell Celora, and the cookie strip | proposed |
-| H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | proposed |
+| H1 | English text layer (D-030); the package goes through the security gate | review |
+| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | open |
+| H3 | Header with the door logo, and the footer's links and small print | open |
+| H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | open |
+| H5 | Opening: the door into the C, under 3 s, once per visit, skippable | open |
+| H6 | New in: four across, two on phones, angle names that change the photo | open |
+| H7 | Shop by type: the large list that changes the photo and wall color | open |
+| H8 | What Celora stands for: the opening line and three sliding photos | open |
+| H9 | Footer doors that spell Celora, and the cookie strip | open |
+| H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | open |
 
 ## Phase 2: Admin sign-in, roles and audit
 Every later change in the admin is made by a known person and written to the audit log (D-020).

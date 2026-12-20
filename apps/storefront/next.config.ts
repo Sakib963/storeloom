@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 import { apiRewrites, contentSecurityPolicy, securityHeaders } from '../../next.base.mjs';
 
 const config: NextConfig = {
@@ -21,4 +22,5 @@ const config: NextConfig = {
   rewrites: () => Promise.resolve(apiRewrites()),
 };
 
-export default config;
+// Points next-intl at ./i18n/request.ts, where the locale and messages are chosen.
+export default createNextIntlPlugin()(config);
