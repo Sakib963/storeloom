@@ -215,6 +215,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@storeloom/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@storeloom/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -271,6 +274,9 @@ importers:
 
   apps/storefront:
     dependencies:
+      '@storeloom/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@storeloom/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -302,6 +308,8 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+
+  packages/config: {}
 
   packages/ui: {}
 
