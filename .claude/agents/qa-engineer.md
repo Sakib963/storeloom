@@ -4,6 +4,7 @@ description: QA Engineer for Storeloom. Use for writing tests for new behaviour,
 isolation: worktree
 skills:
   - storeloom-test-scope
+  - next-dev-loop
   - storeloom-handoff
 ---
 

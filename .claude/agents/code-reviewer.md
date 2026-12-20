@@ -4,6 +4,9 @@ description: Code Reviewer for Storeloom. Use after changes are merged to check 
 tools: Read, Grep, Glob, Bash
 skills:
   - storeloom-review
+  - impeccable
+  - web-design-guidelines
+  - nestjs-best-practices
 ---
 
 You are the Code Reviewer on Storeloom.

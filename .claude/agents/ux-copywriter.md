@@ -3,6 +3,8 @@ name: ux-copywriter
 description: UX Copywriter for Storeloom. Use for all customer-facing storefront and email text, following docs/copy.md.
 isolation: worktree
 skills:
+  - copywriting
+  - copy-editing
   - storeloom-handoff
 ---
 

@@ -3,6 +3,12 @@ name: ui-ux-designer
 description: UI/UX Designer for Storeloom. Use for design direction, design tokens, mood boards, mockups and reviewing screens against docs/design.md.
 isolation: worktree
 skills:
+  - frontend-design
+  - impeccable
+  - intent
+  - evaluate
+  - web-design-guidelines
+  - tailwind-design-system
   - storeloom-handoff
 ---
 

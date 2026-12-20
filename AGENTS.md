@@ -28,6 +28,7 @@ These rules apply to every tool (Claude, Codex, Gemini, Cursor, Antigravity, Ope
 - **Secrets:** never put keys, tokens or passwords in code, logs, tests or commits.
 - **Search before creating:** look for an existing file, component or helper before adding one.
 - **No stubs:** no TODO, FIXME or placeholder code. Finish the change or do not start it.
+- **No em dashes** in code, UI text, copy or docs. Only outside skills may contain them (D-046).
 - **Comments** explain why, never what.
 - **Client-side role checks are never security.** Every permission is enforced by the API.
 - **Never log** tokens, passwords, codes or request bodies.
