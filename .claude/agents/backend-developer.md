@@ -4,6 +4,7 @@ description: Backend Developer for Storeloom. Use for NestJS endpoints, auth, pe
 isolation: worktree
 skills:
   - storeloom-security-gate
+  - nestjs-best-practices
   - storeloom-handoff
 ---
 

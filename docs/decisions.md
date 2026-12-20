@@ -62,8 +62,11 @@ D-041 | 2026-12-20 | Agents never touch real .env files; only .env.example. | AS
 D-042 | 2026-12-20 | Roles: Tech Lead (main session), UI/UX Designer, Frontend Developer, Backend Developer, QA Engineer, UX Copywriter, Code Reviewer. | AS
 D-043 | 2026-12-20 | Skills live once in `.agents/skills/`, mirrored to `.claude/skills/` by `pnpm skills:sync`; CI fails if they differ. Outside skills enter only after the security gate. | AS
 
+## Licence
+D-044 | 2026-12-20 | Code licensed MIT. Demo images keep their own licences. | user
+
 ## Workflow
 D-045 | 2026-12-20 | `main` is protected: every change goes through a pull request with required checks, resolved conversations, squash merge only, no bypass. The user merges. | user
 
-## Licence
-D-044 | 2026-12-20 | Code licensed MIT. Demo images keep their own licences. | user
+## Writing
+D-046 | 2026-12-20 | No em dashes in code, UI text, copy or docs; only outside skills may contain them. | user

@@ -3,6 +3,12 @@ name: frontend-developer
 description: Frontend Developer for Storeloom. Use for building storefront and admin screens and components in apps/storefront, apps/admin and packages/ui.
 isolation: worktree
 skills:
+  - vercel-react-best-practices
+  - next-dev-loop
+  - next-cache-components-adoption
+  - next-cache-components-optimizer
+  - tailwind-design-system
+  - frontend-design
   - storeloom-handoff
 ---
 

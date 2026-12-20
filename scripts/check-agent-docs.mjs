@@ -1,8 +1,10 @@
 // Keeps the agent instruction files small, so every AI tool reads them cheaply (D-040).
 // Root AGENTS.md: 80 lines max. App and package AGENTS.md: 40 lines max. The block that
 // `next dev` manages inside a Next.js app's AGENTS.md does not count toward the limit.
-// Also fails on em dashes in docs, which the project's writing rules ban.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// Also fails on em dashes in any code, copy or docs file (D-046). Outside skills are exempt:
+// they stay identical to the copies that passed the security gate.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const limits = [{ file: 'AGENTS.md', max: 80 }];
@@ -23,17 +25,23 @@ for (const { file, max } of limits) {
   if (lines > max) problems.push(`${file}: ${lines} lines (max ${max})`);
 }
 
-function markdownFiles(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    if (name === 'node_modules' || name === '.git') return [];
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return markdownFiles(path);
-    return path.endsWith('.md') ? [path] : [];
-  });
-}
+// Git lists the files, so ignored ones (builds, real .env files) are never opened.
+const projectFiles = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+  encoding: 'utf8',
+  maxBuffer: 64 * 1024 * 1024,
+})
+  .split('\0')
+  .filter((file) => file && existsSync(file));
+const outsideSkill = /^\.(agents|claude)\/skills\/(?!storeloom-)/;
+// The character itself, its HTML entities and its JavaScript escape all show up as an em dash.
+const emDash = /\u2014|&(mdash|#8212|#x2014);|\\u\{?2014/i;
+const emDashExempt = new Set(['scripts/check-agent-docs.mjs']);
 
-for (const file of markdownFiles('.')) {
-  if (readFileSync(file, 'utf8').includes('\u2014')) problems.push(`${file}: contains an em dash`);
+for (const file of projectFiles) {
+  if (outsideSkill.test(file) || emDashExempt.has(file)) continue;
+  const text = readFileSync(file, 'utf8');
+  const isBinary = text.includes('\0');
+  if (!isBinary && emDash.test(text)) problems.push(`${file}: contains an em dash`);
 }
 
 if (problems.length > 0) {

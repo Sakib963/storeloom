@@ -1,6 +1,6 @@
 # Project state
 
-status: new
+status: ready
 active_shop_config: packages/config/shops/celora.ts
 
 ## Onboarding (run only while status is new)
