@@ -44,6 +44,22 @@ colors only for status, always with a word. shadcn/ui and Lucide icons (D-026). 
 answers three questions: how are sales, what needs attention, what sold. On phones the menu
 becomes a bottom bar and table rows become cards.
 
+- **Lists:** status tabs with counts, then search and sort, table, pages. Ticking rows swaps the
+  search for the actions that fit all of them.
+- **Row actions:** one action shows its button. With several, show the next step and put the rest
+  in the three-dot menu, with what cannot be undone last and in red.
+- **Button height:** buttons that sit together share one height, the menu button included: 36px in
+  rows, 42px in page headers and on phones.
+- **Details:** progress and items on the left, people and history on the right, next step on top.
+- **Forms:** short ones open in a dialog, long ones get a page with a save bar that appears on the
+  first change. Errors sit under the field. Leaving with unsaved changes asks first.
+- **Choices:** dropdowns, tick boxes, radio buttons and switches are always our own components.
+  Never show the browser's default ones.
+- **Pop-up messages:** top center, newest first. Good news leaves after 6 s, a failure stays until
+  closed. New orders, messages and stock warnings also stay under the bell.
+- **Inbox:** the suggested reply shows why it was suggested; a person edits, approves or drops it.
+- **Every list and page** has loading, empty, failed and no-access states.
+
 ## Motion
 Rich but quick. Doors, sliding and opening are the only movements; CSS transforms first. Content
 is never hidden until an animation runs. With reduced motion the rooms are a plain sideways list.
