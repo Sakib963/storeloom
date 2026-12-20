@@ -9,6 +9,7 @@
   },
   "scripts": {
     "prepare": "node scripts/install-git-hooks.mjs",
+    "dev": "pnpm --filter \"./apps/*\" --parallel run dev",
     "check:repo": "node scripts/check-agent-docs.mjs && node scripts/sync-skills.mjs --check",
     "check:affected": "node scripts/check-affected.mjs",
     "format": "prettier --write .",

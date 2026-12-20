@@ -1,6 +1,8 @@
 # Storefront (Next.js): rules for this app
 
 Celora's public shop. Design wins the project, so read `docs/design.md` before any UI work.
+Next.js 16 differs from older versions: before using one of its APIs, read the guide in
+`node_modules/next/dist/docs/` (inside this folder).
 
 ## Components and styling
 - Custom components built for Celora's design. Do not use the admin's shadcn components here.

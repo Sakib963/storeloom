@@ -1,6 +1,8 @@
 # Admin portal (Next.js): rules for this app
 
 The shop owner's back office. Calm and dense; color only for meaning (see `docs/design.md`).
+Next.js 16 differs from older versions: before using one of its APIs, read the guide in
+`node_modules/next/dist/docs/` (inside this folder).
 
 ## Components
 - shadcn/ui (Base UI) components from `packages/ui`, themed only through design tokens.

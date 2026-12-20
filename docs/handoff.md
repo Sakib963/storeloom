@@ -5,22 +5,24 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 ## Last session
 - Date: 2026-12-20
 - Tool and role: Claude (Tech Lead)
-- Done: onboarding (`status: ready`).
-- Done: 13 outside skills passed the security gate and were added on branch
-  `chore/outside-skills`. Sources and limits: `docs/agent/roles.md`.
-- Done: em dash ban now covers code and UI text, not only docs (D-046).
+- Done: root dev tools, commit hook and `Code quality` CI job (branch `chore/root-dev-tools`).
+- Done: three running apps (branch `feat/scaffold-apps`, built on the branch above).
 
 ## State
-- No app code yet. No dependencies installed.
+- Apps are bare on purpose: no design tokens, copy, shop config, database or login yet.
+- API: global guard refuses every route without `@Public()`; errors are
+  `{ code, message, requestId }`. `@RequirePermission` comes with auth.
+- CSP: storefront fixed (`next.base.mjs`), admin nonce per request (`apps/admin/proxy.ts`).
+  Storefront account and checkout pages still need the nonce CSP when they are built (D-035);
+  the fixed header must then stop matching them.
 - `next-dev-loop` cannot run until `agent-browser` passes the security gate.
-- `impeccable` has not been run yet; its program downloads on first use. Its hooks are off.
 
 ## Next
-1. Security gate and install for the root dev tools (TypeScript, ESLint, Prettier, Vitest,
-   git hook runner), then scaffold the three apps.
+1. After 2026-12-22: check Next.js 16.5.2 for new advisories, then empty
+   `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`.
 2. Design: mood board, then mockups of the storefront hero, product page and admin overview.
-3. Security gate for `agent-browser`, once the Next.js apps exist.
+3. Security gate for `agent-browser`, Zod, Prisma and the admin UI packages when needed.
+4. Move to TypeScript 7 once `typescript-eslint` supports it.
 
 ## Open questions for the user
-- None blocking. Optional: turn off `impeccable` telemetry? Off also removes its online
-  visual direction catalog.
+- None blocking.

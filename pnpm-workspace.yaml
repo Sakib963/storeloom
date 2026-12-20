@@ -6,7 +6,20 @@ packages:
 # New versions wait 7 days before they can be installed. Urgent security fixes go in only
 # with the user's approval, through minimumReleaseAgeExclude.
 minimumReleaseAge: 10080
-minimumReleaseAgeExclude: []
+# Next.js 16.5.2 fixes high-severity advisories that 16.5.1 still has; approved 2026-12-20.
+# Remove this list after 2026-12-22, once the version is 7 days old.
+minimumReleaseAgeExclude:
+  - 'next@16.5.2'
+  - '@next/env@16.5.2'
+  - '@next/eslint-plugin-next@16.5.2'
+  - '@next/swc-darwin-arm64@16.5.2'
+  - '@next/swc-darwin-x64@16.5.2'
+  - '@next/swc-linux-arm64-gnu@16.5.2'
+  - '@next/swc-linux-arm64-musl@16.5.2'
+  - '@next/swc-linux-x64-gnu@16.5.2'
+  - '@next/swc-linux-x64-musl@16.5.2'
+  - '@next/swc-win32-arm64-msvc@16.5.2'
+  - '@next/swc-win32-x64-msvc@16.5.2'
 # Refuse a version whose publishing trust dropped compared with earlier releases.
 trustPolicy: no-downgrade
 # Dependencies may not pull code from git URLs or tarballs.
