@@ -25,7 +25,9 @@ function snapshot(dir) {
 if (checkOnly) {
   const a = snapshot(source);
   const b = snapshot(target);
-  const differing = [...new Set([...a.keys(), ...b.keys()])].filter((key) => a.get(key) !== b.get(key));
+  const differing = [...new Set([...a.keys(), ...b.keys()])].filter(
+    (key) => a.get(key) !== b.get(key),
+  );
   if (differing.length > 0) {
     console.error(`Skills out of sync. Run "pnpm skills:sync". Differs: ${differing.join(', ')}`);
     process.exit(1);
