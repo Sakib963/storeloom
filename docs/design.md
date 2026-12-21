@@ -29,7 +29,7 @@ Customers are 18 to 28; the feel is bold, fresh and daring, at $60 to $300.
 4. Shop by type: a large list that changes the photo and the wall color. Only types with
    products appear (D-052).
 5. What Celora stands for: an opening line, then three full-screen photos that slide over each other.
-6. Footer: six doors that close and spell Celora, then contact, shop, help and small print.
+6. Footer: six doors that close and spell Celora, then contact, shop, help and fine print.
 
 ### Product page
 The wall color fills the page. Photos run edge to edge and the buying panel stays beside them.
@@ -91,4 +91,5 @@ Approved values. In code they live in `packages/ui/tokens/`; change this table a
 | Easing | `cubic-bezier(.16, 1, .3, 1)` | Corners | 10px controls, 14px boxes |
 
 Room colors are product data, not tokens: blue `#174a78`, yellow `#dcae12`, coral `#d9737b`,
-violet `#4d2f93`, rust `#86431f`, pink `#eeb3d6`.
+violet `#4d2f93`, rust `#86431f`, pink `#eeb3d6`. The shop's six signature room colors also live in
+the business config, for fixed doors that never fetch data, such as the 404 page (D-055).

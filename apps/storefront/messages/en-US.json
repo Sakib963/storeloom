@@ -1,5 +1,42 @@
 {
   "home": {
     "hero": "Pick a color. Walk in."
+  },
+  "header": {
+    "home": "{shop}, home",
+    "main": "Main",
+    "newIn": "New in",
+    "shop": "Shop",
+    "help": "Help",
+    "search": "Search",
+    "signIn": "Sign in",
+    "bag": "Bag",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "ask": "Stuck between two colors? Ask us.",
+    "shop": "Shop",
+    "shopAll": "Shop all",
+    "help": "Help",
+    "trackOrder": "Track an order",
+    "delivery": "Delivery",
+    "returns": "Returns and refunds",
+    "sizeGuide": "Size guide",
+    "contact": "Contact us",
+    "smallPrint": "The fine print",
+    "privacy": "Privacy",
+    "terms": "Terms of sale",
+    "accessibility": "Accessibility",
+    "demo": "{shop} is a demo shop. Nothing here is for sale.",
+    "market": "{country}, prices in {currency}",
+    "copyright": "© {shop}"
+  },
+  "notFound": {
+    "title": "You opened the wrong door.",
+    "body": "There is nothing in this room, not even beige.",
+    "rooms": "Walk into one of these instead.",
+    "doors": "See the color rooms on the homepage",
+    "home": "Go to the homepage"
   }
 }

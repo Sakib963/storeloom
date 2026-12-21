@@ -17,6 +17,7 @@ D-006 | 2026-12-19 | Guest checkout with cash on delivery; the API creates or re
 D-007 | 2026-12-20 | Order statuses: pending, confirmed, processing, shipped, delivered, cancelled. Plain text with a check list, not a DB enum; one order state module; guarded updates. | FD
 D-008 | 2026-12-19 | AI support inbox ships in the first deploy: rules engine always, Gemini when allowed, a person approves every reply. | FD
 D-009 | 2026-12-19 | Knowledge base starts from business config; the owner adds and edits articles. | FD
+D-054 | 2026-12-21 | Storefront pages also include /search, /help/delivery, /help/returns, /help/size-guide, /privacy, /terms and /accessibility; the header and footer link to every page by its final path before the page exists. | user
 
 ## Architecture
 D-010 | 2026-12-19 | Frontend and backend are separate apps from day 1: two Next.js apps and one NestJS API. | RN
@@ -48,6 +49,7 @@ D-048 | 2026-12-20 | Storefront direction is Color Rooms, and the admin stays ca
 D-049 | 2026-12-20 | Fonts: Imbue for storefront headlines and the logo, Hanken Grotesk for all other text; both from Google Fonts. | user
 D-052 | 2026-12-21 | Shop by type shows only types that have at least one product; empty types are hidden, never shown with a zero. | user
 D-053 | 2026-12-21 | Product photo labels (such as "Front" or "Belted") are free text the shop writes and renames in the admin, with no fixed list; the admin suggests up to 5 photos per product. | user
+D-055 | 2026-12-21 | The shop's six signature room colors live in the business config as `roomColors`, for fixed doors that never fetch data, such as the 404 page; the 404 page loads no product data. | user
 
 ## Tooling and quality
 D-031 | 2026-12-20 | Package manager pnpm (version pinned in package.json); frozen lockfile; exact versions; 7-day wait for new versions except urgent security fixes. | AS

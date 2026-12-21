@@ -29,8 +29,8 @@ photos are static files in the storefront until Phase 3 connects them.
 | # | Task | Status |
 |---|---|---|
 | H1 | English text layer (D-030); the package goes through the security gate | done (#10) |
-| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | review |
-| H3 | Header with the door logo, and the footer's links and small print | open |
+| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | done (#11) |
+| H3 | Header with the door logo, and the footer's links and fine print (D-054) | review |
 | H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | open |
 | H5 | Opening: the door into the C, under 3 s, once per visit, skippable | open |
 | H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | open |
