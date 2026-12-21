@@ -1,11 +1,9 @@
-import { useTranslations } from 'next-intl';
+import { RoomWalk } from '../components/room-walk';
 
 export default function HomePage() {
-  const t = useTranslations('home');
-
   return (
     <main>
-      <h1>{t('hero')}</h1>
+      <RoomWalk />
     </main>
   );
 }

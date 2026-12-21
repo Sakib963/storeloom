@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@storeloom/ui/tokens/storefront.css';
+@import './rooms.css';
 
 @layer base {
   :root {
