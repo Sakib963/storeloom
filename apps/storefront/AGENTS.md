@@ -28,4 +28,7 @@ Next.js 16 differs from older versions: before using one of its APIs, read the g
 - Shop name, contact details, policies and SEO defaults come from the business config.
   Never hardcode them.
 - Images: `next/image` with width and height or an aspect ratio, allowed widths only.
+- Until Phase 3 connects the API, homepage products live in `demo/products.ts` and their photos
+  in `public/demo/photos` (an 800-wide `-sm` and a full `-lg` file each). A new photo needs its
+  Pexels source in `demo/photos.ts`; the tests fail on any file without one (D-028).
 - Every public page has a title, description and Open Graph image.

@@ -46,6 +46,8 @@ D-029 | 2026-12-20 | All customer-facing text goes through the copywriting skill
 D-030 | 2026-12-20 | i18n set up now, English only; RTL later. | AS
 D-048 | 2026-12-20 | Storefront direction is Color Rooms, and the admin stays calm and dense, both as in `docs/design.md`; approved from mockups, which ends the provisional status in D-025. | user
 D-049 | 2026-12-20 | Fonts: Imbue for storefront headlines and the logo, Hanken Grotesk for all other text; both from Google Fonts. | user
+D-052 | 2026-12-21 | Shop by type shows only types that have at least one product; empty types are hidden, never shown with a zero. | user
+D-053 | 2026-12-21 | Product photo labels (such as "Front" or "Belted") are free text the shop writes and renames in the admin, with no fixed list; the admin suggests up to 5 photos per product. | user
 
 ## Tooling and quality
 D-031 | 2026-12-20 | Package manager pnpm (version pinned in package.json); frozen lockfile; exact versions; 7-day wait for new versions except urgent security fixes. | AS
