@@ -19,6 +19,8 @@ A confident friend with dry humor, who says the plain thing.
 - **Name something you can see.** "A lime green top can go to the dentist." Not "versatile".
 - **Short, whole sentences.** One joke per section at most, and never in prices, sizes, errors,
   cookies, privacy or order updates. Those stay plain.
+- **The not-found page is the one error with a joke.** A lost visitor is a chance to show the
+  brand. Checkout, payment, form and order errors stay plain.
 - **Buttons say what happens.** "Add to bag", "See the coat", "Pick a size first."
 - **Only claims we can support.** No invented reviews, numbers, awards or scarcity.
 
@@ -32,6 +34,7 @@ A confident friend with dry humor, who says the plain thing.
 | Product | Pink enough to find you in a crowd. |
 | Next products | Try the next room |
 | Footer | Stuck between two colors? Ask us. |
+| Not found | You opened the wrong door. / There is nothing in this room, not even beige. / Walk into one of these instead. / See the color rooms on the homepage (door row link name) / Go to the homepage |
 | Under the buy button | Pay the courier in cash when it arrives. / Order without an account. / Send it back within 30 days with the tags on. |
 
 ## Never

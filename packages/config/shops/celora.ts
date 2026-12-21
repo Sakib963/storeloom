@@ -18,4 +18,13 @@ export const shop: ShopConfig = {
   },
   policies: { returnDays: 30 },
   features: { cookieStrip: true },
+  // The six rooms of docs/design.md, dark and light in turn so a row of them stays balanced.
+  roomColors: [
+    { color: '#174a78', tone: 'dark' },
+    { color: '#dcae12', tone: 'light' },
+    { color: '#d9737b', tone: 'light' },
+    { color: '#4d2f93', tone: 'dark' },
+    { color: '#86431f', tone: 'dark' },
+    { color: '#eeb3d6', tone: 'light' },
+  ],
 };

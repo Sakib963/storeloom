@@ -23,4 +23,15 @@ export interface ShopConfig {
   features: {
     cookieStrip: boolean;
   };
+  /**
+   * The shop's signature room colors, for fixed doors that must never fetch data, such as the
+   * 404 page (D-055). Product walls stay product data.
+   */
+  roomColors: readonly RoomColor[];
+}
+
+export interface RoomColor {
+  color: `#${string}`;
+  /** Text and details on the color: navy on light walls, white on dark ones. */
+  tone: 'light' | 'dark';
 }
