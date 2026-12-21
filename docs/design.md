@@ -24,8 +24,10 @@ Customers are 18 to 28; the feel is bold, fresh and daring, at $60 to $300.
    rooms open. Under 3 s, once per visit, any input skips it, never with reduced motion.
 2. Rooms: five side by side under a navy overlay with the headline. Scrolling fades the overlay,
    fills the screen with the first room, then walks sideways. Color doors jump to a room.
-3. New in: four across on desktop, two on phones, with angle names that change the photo.
-4. Shop by type: a large list that changes the photo and the wall color.
+3. New in: four across on desktop, two on phones, with photo labels that change the photo. The
+   shop writes and renames the labels in the admin (D-053).
+4. Shop by type: a large list that changes the photo and the wall color. Only types with
+   products appear (D-052).
 5. What Celora stands for: an opening line, then three full-screen photos that slide over each other.
 6. Footer: six doors that close and spell Celora, then contact, shop, help and small print.
 

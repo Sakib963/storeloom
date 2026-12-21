@@ -28,13 +28,13 @@ photos are static files in the storefront until Phase 3 connects them.
 
 | # | Task | Status |
 |---|---|---|
-| H1 | English text layer (D-030); the package goes through the security gate | review |
-| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | open |
+| H1 | English text layer (D-030); the package goes through the security gate | done (#10) |
+| H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | review |
 | H3 | Header with the door logo, and the footer's links and small print | open |
 | H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | open |
 | H5 | Opening: the door into the C, under 3 s, once per visit, skippable | open |
-| H6 | New in: four across, two on phones, angle names that change the photo | open |
-| H7 | Shop by type: the large list that changes the photo and wall color | open |
+| H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | open |
+| H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | open |
 | H8 | What Celora stands for: the opening line and three sliding photos | open |
 | H9 | Footer doors that spell Celora, and the cookie strip | open |
 | H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | open |
@@ -60,10 +60,27 @@ Every later change in the admin is made by a known person and written to the aud
 | C2 | Data: contracts and tables for products, variants, photos, stock and types, from the homepage and admin screens | proposed |
 | C3 | API: product endpoints with permissions and audit entries | proposed |
 | C4 | Connect: admin products, then the homepage, to the API | proposed |
+| C5 | Admin, static: a "Show on homepage" switch on each type and "Featured" on each product, with the limits shown | proposed |
+| C6 | Data and API: featured types and products with limits the API enforces, a `content.homepage.edit` permission and audit entries; a product that sells out, is hidden or is deleted leaves the homepage on its own | proposed |
+| C7 | Connect: the homepage shows featured types and products; New in fills with the newest products and pinned ones on top; a section with too few items hides; saving refreshes the cached homepage | proposed |
+
+## Phase 4: Storefront catalog pages
+All products on /shop and one type on /collections/[slug] (D-005), so every product and type
+can be found, not only the ones on the homepage. Broken into tasks here before it starts.
+
+## Phase 5: Homepage control in the admin
+Needs a new decision first: homepage section settings come from the API at runtime, which
+supersedes part of D-012.
+
+| # | Task | Status |
+|---|---|---|
+| P1 | Admin: order of featured items, and each homepage section on or off with how many items, within fixed limits | proposed |
+| P2 | Preview: a private storefront preview page shown in an admin frame with unsaved changes; only the admin may frame it (D-035) | proposed |
 
 ## Later phases
 Each is broken into tasks here, and approved, before it starts.
-- Storefront catalog pages: shop, collections, product page.
+- Product page.
+- Homepage rooms chosen in the admin, with wall color and focus point checks; scheduling.
 - Cart, checkout and order confirmation.
 - Orders in the admin, and order tracking.
 - Customer sign-in and my orders.
