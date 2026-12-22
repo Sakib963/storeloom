@@ -5,27 +5,26 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 ## Last session
 - Date: 2026-12-22
 - Tool and role: Claude (Tech Lead and Frontend Developer)
-- Done: Rebased `feat/storefront-opening` on main after #14 (match-the-mockup rule).
-- Done: H5 opening, ported from `celora-mockups/home.html`: head script `components/opening-script.ts`,
-  sequence `components/opening.tsx`, styles `app/opening.css`. Same timings, easing and order.
-- Done: New token `--ease-swing` (`cubic-bezier(.7, 0, .2, 1)`) in `packages/ui/tokens/storefront.css`
-  and the `docs/design.md` table.
-- Done: Plays only when a visit starts on the homepage, once per visit (session storage), never with
-  reduced motion or a `#hash`; a 4 s timer removes `pre` if it never starts. 8 tests on the script.
-- Check: `pnpm check:affected` (lint, types, 55 storefront tests) and `pnpm check:repo` passed.
-  Paused frames at 250, 600 and 1000 ms match the mockup at 1440x900 and 390x844.
+- Done: Token `--tracking-display` (-0.015em) on every `h1`/`h2`; footer headings stay normal.
+- Done: H6 New in, ported from the mockup's shop section: `components/new-in.tsx`,
+  `components/new-in-card.tsx`, `app/new-in.css`. One filter button per type (user), from
+  `newInTypes()` in `demo/products.ts`. Price formatting shared in `components/price.ts`.
+- Done: New in cards turn on their own (user): one card every 1.6 s with a 1.4 s soft wipe, only
+  while on screen and the tab is visible; hover or focus holds a card; a pause button (WCAG 2.2.2);
+  none with reduced motion. Rule in `components/new-in-turns.ts`, tested.
+- Done: Trench coat labels now Front, Belt, Collar (user); its landscape photo is Hands on hips.
+- Done: Header New in and Help glide to their section, URL unchanged (`components/nav-link.tsx`).
+- Check: `pnpm check:affected` (lint, types, 61 storefront tests) and `pnpm check:repo` passed.
+  Compared with the mockup at 1440x900 and 390x844. Live turning not seen: agent tabs are hidden.
 
 ## State
-- H5 is in review on `feat/storefront-opening`, not committed yet (D-050).
-- Kept differences from the mockup: no `celora-open` event yet (nothing listens to it; the H9 cookie
-  strip will add it). Hidden panels use `display: none` so their lazy photos wait.
-- The dev overlay shows one hydration issue caused by a browser extension (`bis_skin_checked`).
-- The head script runs on every page; once account pages use the nonce CSP it needs the nonce.
+- `feat/storefront-new-in` holds the token and H6 (one branch, user); PR opened.
+- From other pages the URL keeps `#new-in`: removing it makes Next.js scroll again.
+- Kept: labels never break, a long row wraps (D-053); photos `alt=""`, the link names the product.
 
 ## Next
-1. User reviews H5, then commit, push and open the PR (docs/workflow.md).
-2. Make the `-0.015em` display tracking a token for all headings (user said yes).
-3. H6 New in: write its steps in `docs/plan.md` and get a yes.
+1. User merges the H6 PR, then `git switch main && git pull`.
+2. H7 Shop by type: write its steps in `docs/plan.md` and get a yes.
 
 ## Open questions for the user
 - None blocking.

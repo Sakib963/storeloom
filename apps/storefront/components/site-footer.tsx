@@ -15,7 +15,7 @@ interface FootColumnProps {
 function FootColumn({ id, title, links }: FootColumnProps) {
   return (
     <div id={id}>
-      <h2 className="mb-1.5 font-sans font-medium text-page/70">{title}</h2>
+      <h2 className="mb-1.5 font-sans font-medium tracking-normal text-page/70">{title}</h2>
       <ul>
         {links.map((link) => (
           <li key={link.href}>

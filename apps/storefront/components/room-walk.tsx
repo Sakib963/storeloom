@@ -1,19 +1,15 @@
 'use client';
 
-import { shop } from '@storeloom/config';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { products, rooms } from '../demo/products';
 import { routes, sections } from '../routes';
+import { formatPrice } from './price';
 import { RoomWalkDoors } from './room-walk-doors';
 import { RoomWalkPanels } from './room-walk-panels';
 
 const productsBySlug = new Map(products.map((product) => [product.slug, product]));
-const priceFormat = new Intl.NumberFormat(shop.locale, {
-  style: 'currency',
-  currency: shop.currency,
-});
 
 const phoneWidth = 820;
 /** Rooms side by side on the opening screen; a phone shows three and the rest wait off screen. */
@@ -332,7 +328,7 @@ export function RoomWalk() {
         <div className="room-walk__label" ref={labelRef} aria-live="polite">
           <h2>{product.name}</h2>
           <p>
-            <b>{priceFormat.format(product.price.amount / 100)}</b>
+            <b>{formatPrice(product.price)}</b>
             <span>{t('roomSizes', { sizes: `${sizes[0]} to ${sizes.at(-1)}` })}</span>
           </p>
           <Link className="room-walk__cta" href={routes.product(product.slug)}>

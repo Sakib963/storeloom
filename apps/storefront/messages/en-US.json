@@ -6,7 +6,15 @@
     "roomCta": "See the {product}",
     "roomSizes": "Sizes {sizes}",
     "roomNavigation": "Go to a room",
-    "roomSection": "Color rooms"
+    "roomSection": "Color rooms",
+    "newInTitle": "New in, and none of it quiet",
+    "newInFilter": "Show",
+    "newInAll": "Everything",
+    "newInLink": "{product}, {price}",
+    "newInViews": "Views of {product}",
+    "newInSizes": "Sizes {from} to {to}",
+    "newInPause": "Pause the photos",
+    "newInPlay": "Play the photos"
   },
   "header": {
     "home": "{shop}, home",
