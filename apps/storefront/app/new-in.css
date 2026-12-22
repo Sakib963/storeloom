@@ -32,25 +32,6 @@
     align-items: flex-start;
   }
 
-  /* Pauses the photos that turn on their own (WCAG 2.2.2). */
-  .new-in__pause {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: --spacing(11);
-    height: --spacing(11);
-    margin-right: calc(--spacing(3) * -1);
-  }
-
-  .new-in__pause svg {
-    width: --spacing(5);
-    height: --spacing(5);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-  }
-
   .new-in__filter {
     display: flex;
     flex-wrap: wrap;
@@ -178,10 +159,6 @@
     .new-in__photo img,
     .new-in__photo[data-pace='auto'] img {
       transition: none;
-    }
-
-    .new-in__pause {
-      display: none;
     }
   }
 }
