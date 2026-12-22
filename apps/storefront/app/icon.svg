@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 36 36">
+  <!-- The door that forms the C in the logo, from the mockup. A static file cannot read the
+       design tokens, so the ink (#16263a) and page (#fff) colors are written out; on dark tab
+       bars the door turns white so it stays visible. -->
+  <style>
+    path { fill: #16263a; }
+    @media (prefers-color-scheme: dark) { path { fill: #fff; } }
+  </style>
+  <path d="M0 0H20V2.6L4.6 7.6V28.4L20 33.4V36H0Z" />
+</svg>

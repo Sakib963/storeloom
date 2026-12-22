@@ -4,6 +4,33 @@ import Link from 'next/link';
 import { useEffect, type ComponentProps, type MouseEvent } from 'react';
 
 /**
+ * Sent as a link starts gliding, so scroll-driven sections (the room walk) hold their frame
+ * instead of playing through as the page passes them.
+ */
+export const glideEvent = 'storeloom:glide';
+const glideEnds = ['scrollend', 'wheel', 'touchstart'] as const;
+
+/**
+ * Holds a scroll-driven section from the moment a glide starts until the scroll ends or the
+ * visitor scrolls by hand, then calls `release` so it can catch up in one step. The signal
+ * removes its listeners.
+ */
+export function holdDuringGlide(signal: AbortSignal, release: () => void) {
+  let held = false;
+  const hold = () => {
+    held = true;
+  };
+  const end = () => {
+    if (!held) return;
+    held = false;
+    release();
+  };
+  window.addEventListener(glideEvent, hold, { signal });
+  glideEnds.forEach((name) => window.addEventListener(name, end, { passive: true, signal }));
+  return { held: () => held };
+}
+
+/**
  * A link that glides to its section when the section is on this page, without touching the
  * URL, so a second click still works and the back button is not filled with jumps. From any
  * other page it navigates as usual. Focus follows, so keyboard and screen reader users land
@@ -23,6 +50,7 @@ export function NavLink({
     }
     event.preventDefault();
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) window.dispatchEvent(new Event(glideEvent));
     section.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });

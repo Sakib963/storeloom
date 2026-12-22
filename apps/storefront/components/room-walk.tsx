@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { products, rooms } from '../demo/products';
 import { routes, sections } from '../routes';
+import { holdDuringGlide } from './nav-link';
 import { formatPrice } from './price';
 import { RoomWalkDoors } from './room-walk-doors';
 import { RoomWalkPanels } from './room-walk-panels';
@@ -173,8 +174,18 @@ export function RoomWalk() {
       panel.image.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
 
+    // One abort removes every listener this walk adds, on the page and on the stage.
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    // While a header link glides past, the walk holds its frame and then catches up out of sight.
+    const glide = holdDuringGlide(signal, () => {
+      current = Math.max(0, window.scrollY - walkTop);
+      schedule();
+    });
+
     const draw = () => {
       frame = 0;
+      if (glide.held()) return;
       const time = performance.now();
       // Seconds since the last frame, capped so a tab coming back from the background does not leap.
       const step = lastFrame ? Math.min(1 / 30, (time - lastFrame) / 1000) : 1 / 60;
@@ -280,26 +291,19 @@ export function RoomWalk() {
       touchX = x;
     };
 
-    stage.addEventListener('pointerover', pointerOver);
-    stage.addEventListener('pointerleave', pointerLeave);
-    stage.addEventListener('focusin', focusIn);
-    stage.addEventListener('focusout', focusOut);
-    stage.addEventListener('touchstart', touchStart, { passive: true });
-    stage.addEventListener('touchmove', touchMove, { passive: true });
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', size);
+    stage.addEventListener('pointerover', pointerOver, { signal });
+    stage.addEventListener('pointerleave', pointerLeave, { signal });
+    stage.addEventListener('focusin', focusIn, { signal });
+    stage.addEventListener('focusout', focusOut, { signal });
+    stage.addEventListener('touchstart', touchStart, { passive: true, signal });
+    stage.addEventListener('touchmove', touchMove, { passive: true, signal });
+    window.addEventListener('scroll', schedule, { passive: true, signal });
+    window.addEventListener('resize', size, { signal });
     walk.classList.add('room-walk--live');
     size();
 
     return () => {
-      stage.removeEventListener('pointerover', pointerOver);
-      stage.removeEventListener('pointerleave', pointerLeave);
-      stage.removeEventListener('focusin', focusIn);
-      stage.removeEventListener('focusout', focusOut);
-      stage.removeEventListener('touchstart', touchStart);
-      stage.removeEventListener('touchmove', touchMove);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', size);
+      listeners.abort();
       if (frame) window.cancelAnimationFrame(frame);
       controlsRef.current = null;
       walk.classList.remove('room-walk--live');

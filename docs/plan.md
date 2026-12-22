@@ -33,7 +33,7 @@ photos are static files in the storefront until Phase 3 connects them.
 | H3 | Header with the door logo, and the footer's links and fine print (D-054) | done (#12) |
 | H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | done (#13) |
 | H5 | Opening: the door into the C, under 3 s, once per visit, skippable | done (#15) |
-| H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | review |
+| H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | done (#16) |
 | H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | open |
 | H8 | What Celora stands for: the opening line and three sliding photos | open |
 | H9 | Footer doors that spell Celora, and the cookie strip | open |
@@ -66,7 +66,8 @@ ships on the same branch, first (user, 2026-12-22).
    landscape photo, also called Front, becomes Hands on hips so the room walk never repeats one.
 8. **Header links** (user, 2026-12-22). New in and Help glide to their section on the same
    page without changing the URL; from other pages New in lands under the header once the rooms
-   have sized.
+   have sized. A link lands with the headline just under the header, and the room walk holds
+   its frame while a link glides past it (user, 2026-12-22).
 9. **Checks.** Tests for the filter list (stocked types only, order) and card data. Server HTML
    shows every card before any script. `pnpm check:affected`, then show before commit (D-050).
 
