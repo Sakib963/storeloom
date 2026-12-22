@@ -1,6 +1,12 @@
 {
   "home": {
-    "hero": "Pick a color. Walk in."
+    "heroFirst": "Pick a color.",
+    "heroSecond": "Walk in.",
+    "roomLink": "Shop {product}",
+    "roomCta": "See the {product}",
+    "roomSizes": "Sizes {sizes}",
+    "roomNavigation": "Go to a room",
+    "roomSection": "Color rooms"
   },
   "header": {
     "home": "{shop}, home",

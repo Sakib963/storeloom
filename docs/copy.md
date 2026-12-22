@@ -27,7 +27,10 @@ A confident friend with dry humor, who says the plain thing.
 ## Approved lines
 | Place | Text |
 |---|---|
-| Hero | Pick a color. Walk in. |
+| Hero | Pick a color. / Walk in. |
+| Rooms, product link | Shop {product} |
+| Rooms, product panel | See the {product} / Sizes {sizes} |
+| Rooms, color doors | Go to a room |
 | New products | New in, and none of it quiet |
 | Belief | The world has enough beige. |
 | Belief, three photos | Be seen first. / Wear it on a Tuesday. / One color, all the way. |

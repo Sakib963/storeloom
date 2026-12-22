@@ -30,14 +30,31 @@ photos are static files in the storefront until Phase 3 connects them.
 |---|---|---|
 | H1 | English text layer (D-030); the package goes through the security gate | done (#10) |
 | H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | done (#11) |
-| H3 | Header with the door logo, and the footer's links and fine print (D-054) | review |
-| H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | open |
+| H3 | Header with the door logo, and the footer's links and fine print (D-054) | done (#12) |
+| H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | review |
 | H5 | Opening: the door into the C, under 3 s, once per visit, skippable | open |
 | H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | open |
 | H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | open |
 | H8 | What Celora stands for: the opening line and three sliding photos | open |
 | H9 | Footer doors that spell Celora, and the cookie strip | open |
 | H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | open |
+
+### H4 proposal
+- Start after H3 is merged, on its own branch and pull request.
+- Build the five-room section as shown in the mockup, with the approved headline and the
+  section anchor `id={sections.rooms}` for the 404 page links (D-055).
+- Start with five color rooms across the screen, expand into the first room, then walk
+  sideways through each product's photo angles with the mockup's room labels and color doors.
+- During the opening screen, hover or keyboard focus smoothly widens a color room and narrows
+  the others; the dark image overlay fades away as the opening screen expands.
+- Use the room overlay, product panel, angle labels, and active color door states from the
+  mockup; all controls and product links remain keyboard accessible.
+- Use a requestAnimationFrame-throttled scroll handler with no React scroll renders; reuse
+  existing photos and use a plain sideways list with no motion when reduced motion is on.
+- Route all customer-facing text through the existing `next-intl` messages and copy rules.
+- Review the finished screen against the approved design, including phone layout and keyboard
+  access; run the changed storefront checks after implementation.
+- Show the finished result for user review before any commit or PR action (D-050).
 
 ## Phase 2: Admin sign-in, roles and audit
 Every later change in the admin is made by a known person and written to the audit log (D-020).

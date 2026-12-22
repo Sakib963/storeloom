@@ -1,0 +1,324 @@
+@layer components {
+  /*
+   * Color rooms: a tall section whose stage sticks under the header while scrolling walks
+   * sideways through it (components/room-walk.tsx sets the height and every panel's place).
+   * Before the script runs, the five rooms already stand side by side, so nothing jumps.
+   */
+  .room-walk {
+    position: relative;
+    height: 700svh;
+    scroll-margin-top: --spacing(16);
+  }
+
+  .room-walk__stage {
+    position: sticky;
+    top: --spacing(16);
+    height: calc(100svh - --spacing(16));
+    /* clip, not hidden: focusing a door must not scroll the stage sideways to a parked panel. */
+    overflow: clip;
+    background: var(--color-ink);
+    touch-action: pan-y;
+  }
+
+  .room-walk__pan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--room-color);
+    will-change: transform;
+  }
+
+  .room-walk__pan[hidden] {
+    display: none;
+  }
+
+  .room-walk__pan[data-opens-wide='true'] {
+    width: calc(100% / 5);
+    transform: translateX(calc(var(--room-index) * 100%));
+  }
+
+  .room-walk__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .room-walk--live .room-walk__image {
+    will-change: transform;
+  }
+
+  /* The navy veil and the shade under the names, both lifting as the first room opens. */
+  .room-walk__pan::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: '';
+    background: color-mix(in srgb, var(--color-ink) 50%, transparent);
+    opacity: var(--shade, 1);
+    transition: background-color 700ms var(--ease-door);
+  }
+
+  .room-walk__pan::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: '';
+    background: linear-gradient(transparent, var(--room-shade));
+    opacity: var(--shade, 1);
+  }
+
+  @media (hover: hover) {
+    .room-walk__pan:hover::before {
+      background-color: color-mix(in srgb, var(--color-ink) 24%, transparent);
+    }
+  }
+
+  .room-walk__tag {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(--spacing(5.5) + var(--cookie-height, 0px));
+    left: clamp(--spacing(2.5), 1.4vw, --spacing(5));
+    color: var(--color-page);
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .room-walk__tag > span {
+    display: block;
+    font-weight: 450;
+  }
+
+  .room-walk__angle {
+    position: absolute;
+    z-index: 2;
+    top: --spacing(4);
+    right: --spacing(4);
+    color: var(--color-page);
+    font-weight: 600;
+    opacity: calc(1 - var(--shade, 1));
+  }
+
+  .room-walk__say {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: calc(--spacing(21) + var(--cookie-height, 0px));
+    left: 0;
+    display: flex;
+    gap: 0.2em;
+    padding-left: 1.1vw;
+    color: var(--color-page);
+    font-size: min(20vw, 44svh);
+    font-weight: 200;
+    line-height: 0.8;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: transform;
+    transition: bottom 500ms var(--ease-door);
+  }
+
+  .room-walk__label {
+    position: absolute;
+    z-index: 6;
+    bottom: var(--cookie-height, 0px);
+    left: 0;
+    width: min(350px, 78vw);
+    padding: --spacing(5) --spacing(6) --spacing(6);
+    transform: translateY(101%);
+    background: var(--color-page);
+    color: var(--color-ink);
+    transition: transform 600ms var(--ease-door);
+  }
+
+  .room-walk--open .room-walk__label {
+    transform: none;
+  }
+
+  .room-walk__label h2 {
+    margin-bottom: --spacing(1.5);
+    font-size: 2.5rem;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+
+  .room-walk__label p {
+    display: flex;
+    justify-content: space-between;
+    gap: --spacing(2);
+    margin-bottom: --spacing(4);
+  }
+
+  .room-walk__cta {
+    display: inline-flex;
+    width: 100%;
+    min-height: --spacing(12);
+    align-items: center;
+    justify-content: center;
+    padding-inline: --spacing(6);
+    background: var(--color-ink);
+    color: var(--color-page);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 200ms;
+  }
+
+  .room-walk__cta:hover {
+    background: color-mix(in srgb, var(--color-ink) 80%, var(--color-page));
+  }
+
+  .room-walk__doors {
+    position: absolute;
+    z-index: 6;
+    right: --spacing(5);
+    bottom: calc(--spacing(4.5) + var(--cookie-height, 0px));
+    display: flex;
+    gap: --spacing(1.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms var(--ease-door);
+  }
+
+  .room-walk--open .room-walk__doors {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .room-walk__door {
+    width: --spacing(8.5);
+    height: --spacing(13);
+    border: 2px solid var(--color-page);
+    background: var(--room-color);
+    transition: width 500ms var(--ease-door);
+  }
+
+  .room-walk__door[aria-current='true'] {
+    width: --spacing(21);
+  }
+
+  .room-walk__door:focus-visible {
+    outline-color: var(--color-page);
+  }
+
+  /* Wide screens name each room on its first panel only. */
+  @media (min-width: 821px) {
+    .room-walk__pan:not([data-opens-wide='true']) .room-walk__tag {
+      display: none;
+    }
+  }
+
+  @media (max-width: 820px) {
+    /* A phone opens on three rooms; the last two wait off screen until the walk reaches them. */
+    .room-walk__pan[data-small='false'] {
+      display: none;
+    }
+
+    .room-walk__pan[data-opens-wide='true'] {
+      width: 0;
+      transform: none;
+    }
+
+    .room-walk__pan[data-opens-small='true'] {
+      width: calc(100% / 3);
+      transform: translateX(calc(var(--room-index) * 100%));
+    }
+
+    .room-walk__pan:not([data-opens-small='true']) .room-walk__tag {
+      display: none;
+    }
+
+    .room-walk__tag {
+      right: --spacing(1.5);
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      white-space: normal;
+    }
+
+    .room-walk__say {
+      bottom: calc(--spacing(22) + var(--cookie-height, 0px));
+      flex-direction: column;
+      gap: 0;
+      padding-left: --spacing(3);
+      font-size: 34vw;
+      line-height: 0.78;
+    }
+
+    .room-walk__label {
+      width: 100%;
+      padding: --spacing(4) --spacing(4) --spacing(5);
+    }
+
+    .room-walk__label h2 {
+      font-size: 2.125rem;
+    }
+
+    .room-walk__doors {
+      top: --spacing(3);
+      right: auto;
+      bottom: auto;
+      left: --spacing(4);
+    }
+
+    .room-walk__door {
+      width: --spacing(7.5);
+      height: --spacing(11);
+    }
+
+    .room-walk__door[aria-current='true'] {
+      width: --spacing(15);
+    }
+  }
+
+  /* No movement: the rooms become a plain sideways list, every photo and angle in a row. */
+  @media (prefers-reduced-motion: reduce) {
+    .room-walk {
+      height: auto;
+    }
+
+    .room-walk__stage {
+      position: relative;
+      top: 0;
+      display: flex;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+
+    .room-walk__pan,
+    .room-walk__pan[data-opens-wide='true'],
+    .room-walk__pan[data-opens-small='true'] {
+      position: relative;
+      flex: none;
+      width: min(66.7svh, 100vw);
+      transform: none;
+      will-change: auto;
+    }
+
+    .room-walk__say {
+      will-change: auto;
+    }
+
+    .room-walk__label,
+    .room-walk__doors {
+      display: none;
+    }
+
+    .room-walk__pan::before,
+    .room-walk__say,
+    .room-walk__label,
+    .room-walk__door,
+    .room-walk__cta {
+      transition: none;
+    }
+  }
+}
