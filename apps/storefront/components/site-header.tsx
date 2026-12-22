@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 grid h-16 grid-cols-[1fr_auto_1fr] items-center bg-page px-4 lg:px-7">
-      <div className="flex items-center">
+      <div className="opening-fade flex items-center">
         <PhoneMenu label={t('menu')} closeLabel={t('closeMenu')}>
           <nav aria-label={t('main')}>
             <ul className="mt-2 grid text-2xl">
@@ -51,11 +51,15 @@ export function SiteHeader() {
         </nav>
       </div>
 
-      <Link href={routes.home} aria-label={t('home', { shop: shop.name })}>
+      <Link
+        href={routes.home}
+        aria-label={t('home', { shop: shop.name })}
+        className="site-logo relative z-2 block"
+      >
         <DoorLogo />
       </Link>
 
-      <ul className="flex justify-end gap-6">
+      <ul className="opening-fade flex justify-end gap-6">
         {accountLinks.map((link) => (
           <li key={link.href} className="hidden md:block">
             <Link href={link.href} className={barLink}>
