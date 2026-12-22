@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { routes, sections } from '../routes';
 import { DoorLogo } from './door-logo';
+import { NavLink } from './nav-link';
 import { PhoneMenu } from './phone-menu';
 
 const barLink = 'link-slide flex min-h-11 items-center font-semibold';
@@ -30,9 +31,9 @@ export function SiteHeader() {
               {[...mainLinks, ...accountLinks].map((link, index) => (
                 // The index staggers the links as the menu slides open (globals.css).
                 <li key={link.href} style={{ '--i': index } as CSSProperties}>
-                  <Link href={link.href} className={barLink}>
+                  <NavLink href={link.href} className={barLink}>
                     <span>{link.label}</span>
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -42,9 +43,9 @@ export function SiteHeader() {
           <ul className="flex gap-6">
             {mainLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className={barLink}>
+                <NavLink href={link.href} className={barLink}>
                   <span>{link.label}</span>
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>

@@ -6,6 +6,9 @@
   --color-line: #d9dfe5;
   --color-page: #ffffff;
 
+  /* Imbue headlines sit a little tighter, as in every mockup; body text keeps its own spacing. */
+  --tracking-display: -0.015em;
+
   /* Corners are square, so there is no radius to choose from. */
   --radius-*: initial;
 

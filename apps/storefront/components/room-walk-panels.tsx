@@ -1,4 +1,3 @@
-import { shop } from '@storeloom/config';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -6,12 +5,9 @@ import type { CSSProperties } from 'react';
 import { products, rooms } from '../demo/products';
 import { isLandscape, photoSrc, photos } from '../demo/photos';
 import { routes } from '../routes';
+import { formatPrice } from './price';
 
 const productsBySlug = new Map(products.map((product) => [product.slug, product]));
-const priceFormat = new Intl.NumberFormat(shop.locale, {
-  style: 'currency',
-  currency: shop.currency,
-});
 
 /** How many photo angles each room walks through, on wide screens and on phones. */
 const anglesWide = 3;
@@ -27,7 +23,7 @@ export function RoomWalkPanels({ onRoomClick }: { onRoomClick: (room: number) =>
   return rooms.map((room, roomIndex) => {
     const product = productsBySlug.get(room.product);
     if (!product) return null;
-    const price = priceFormat.format(product.price.amount / 100);
+    const price = formatPrice(product.price);
     // Phones skip landscape photos, which would crop to a sliver on a tall screen.
     const smallViews = room.views
       .filter((view) => {

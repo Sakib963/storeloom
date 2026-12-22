@@ -72,10 +72,10 @@ export const products: readonly DemoProduct[] = [
     sizes: xsToXl,
     wall: { color: '#174a78', ink: 'light' },
     photos: [
-      { photo: '8004313', label: 'Collar up' },
-      { photo: '8004318', label: 'Belted' },
+      { photo: '8004313', label: 'Front' },
+      { photo: '8004318', label: 'Belt' },
       { photo: '8004317', label: 'Collar' },
-      { photo: '8004315', label: 'Front' },
+      { photo: '8004315', label: 'Hands on hips' },
     ],
   },
   {
@@ -239,6 +239,12 @@ export function findProduct(slug: string): DemoProduct | undefined {
 /** Counted from the products, so the homepage never shows a number the shop cannot back up. */
 export function countByType(type: ProductTypeSlug): number {
   return products.filter((product) => product.type === type).length;
+}
+
+/** New in's filter offers only types that have a product in New in, in the types' order. */
+export function newInTypes(): readonly ProductType[] {
+  const used = new Set(newIn.map((slug) => findProduct(slug)?.type));
+  return productTypes.filter((type) => used.has(type.slug));
 }
 
 /** Shop by type lists only types with products, so no one lands on an empty page (D-052). */

@@ -32,35 +32,43 @@ photos are static files in the storefront until Phase 3 connects them.
 | H2 | Static demo products and photos for the homepage, with sources and licences (D-028) | done (#11) |
 | H3 | Header with the door logo, and the footer's links and fine print (D-054) | done (#12) |
 | H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | done (#13) |
-| H5 | Opening: the door into the C, under 3 s, once per visit, skippable | review |
-| H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | open |
+| H5 | Opening: the door into the C, under 3 s, once per visit, skippable | done (#15) |
+| H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | review |
 | H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | open |
 | H8 | What Celora stands for: the opening line and three sliding photos | open |
 | H9 | Footer doors that spell Celora, and the cookie strip | open |
 | H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | open |
 
-### H5 proposal
-A direct port of the opening script and the `.pre`, `.ready` and `.shutters` styles at the end
-of `celora-mockups/home.html`, on branch `feat/storefront-opening`, compared with the mockup in
-the browser after each step.
-1. **Before first paint.** A small inline script in the root layout's `<head>` adds the `pre`
-   class only on the homepage, when motion is allowed, the opening has not played this visit
-   (session storage) and the page did not load scrolled down. If the opening never starts, a timer removes `pre`
-   after 4 s, so a script failure never leaves a blank page.
-2. **Styles.** Port the `pre`, `ready` and shutter styles into `opening.css`, with tokens in
-   place of raw colors.
-3. **The opening.** A client component in the root layout runs the mockup's sequence with the
-   same timings and easing: the door leaf closes, the name slides out from the C, the logo moves
-   from the middle of the screen to the header, the shutters open (10, or 6 on phones), the
-   headline words rise and the menu fades in. It waits for the display font (700 ms at most)
-   and the first room photo (1.5 s at most). Any scroll, tap or key skips to the end.
-4. **Rooms hand-off.** When the opening ends, the room walk loads its remaining photos, as the
-   mockup does with its `celora-open` event.
-5. **Homepage only** (user, 2026-12-22): the opening plays when a visit starts on the homepage.
-   Other pages open at once, so a visitor from search sees the product without waiting.
-6. **Checks.** Tests for the "should it play" rule (reduced motion, already played, scrolled).
-   Total under 3 s, main image within 2.0 s and layout shift under 0.05 (docs/design.md).
-   `pnpm check:affected`, then show the result before any commit (D-050).
+### H6 proposal
+A direct port of the `.shop` section of `celora-mockups/home.html` (markup, `.hd`, `.filt`,
+`.grid`, `.card`, `.ph`, `.inf` styles and the card script), on branch `feat/storefront-new-in`,
+compared with the mockup in the browser after each step. The `-0.015em` headline tracking token
+ships on the same branch, first (user, 2026-12-22).
+1. **Section.** Under the rooms, with `id={sections.newIn}` so the header's New in link lands
+   here. Headline "New in, and none of it quiet" and the filter labels go through `next-intl`.
+2. **Cards.** One per product in `newIn` from `demo/products.ts`, in that order: the photo on
+   the product's wall color, the angle labels, the name and price as one link, and the sizes.
+   Four across, two on phones. Prices use the shop's currency format, as the rooms do.
+3. **Angles (D-053).** Each card shows the product's first three photos and their labels from
+   the data. Moving the mouse across the photo turns to the matching angle and back to the first
+   on leaving; clicking or tapping a label turns too, with the same sideways wipe. Labels are
+   buttons with `aria-pressed`, so keyboards and screen readers get the same control.
+4. **Filter.** Everything, then one button per type that has products in New in, in the
+   product types' order; empty types never show (as D-052 does for Shop by type). One button
+   per type, not the mockup's combined "Coats and blazers" (user, 2026-12-22).
+5. **Photos.** `next/image` with the existing `-sm` and `-lg` files, lazy, sized half the screen
+   on phones and a quarter on wide screens. Reduced motion turns the wipe off.
+6. **Turning on their own** (user, 2026-12-22). While New in is on screen and the tab is open,
+   one card at a time turns to its next photo with a slower, softer wipe, so each card changes
+   every few seconds and never all at once. A hovered or focused card holds still. A pause and
+   play button by the filter stops them all (WCAG 2.2.2). Reduced motion: no turning, no button.
+7. **Labels.** The pink trench coat's first labels become the mockup's Front, Belt, Collar; its
+   landscape photo, also called Front, becomes Hands on hips so the room walk never repeats one.
+8. **Header links** (user, 2026-12-22). New in and Help glide to their section on the same
+   page without changing the URL; from other pages New in lands under the header once the rooms
+   have sized.
+9. **Checks.** Tests for the filter list (stocked types only, order) and card data. Server HTML
+   shows every card before any script. `pnpm check:affected`, then show before commit (D-050).
 
 ## Phase 2: Admin sign-in, roles and audit
 Every later change in the admin is made by a known person and written to the audit log (D-020).
@@ -111,5 +119,4 @@ Each is broken into tasks here, and approved, before it starts.
 - Launch: policy pages, deploy.
 
 ## Open questions
-- None blocking. Next after H5: make the `-0.015em` display tracking a design token for all
-  headings, as all three mockups use it (user said yes, 2026-12-22).
+- None blocking.

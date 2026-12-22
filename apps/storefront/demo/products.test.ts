@@ -6,6 +6,7 @@ import {
   countByType,
   findProduct,
   newIn,
+  newInTypes,
   products,
   productTypes,
   rooms,
@@ -90,6 +91,24 @@ describe('demo products', () => {
     expect(countByType('blazers')).toBe(4);
     const total = productTypes.reduce((sum, type) => sum + countByType(type.slug), 0);
     expect(total).toBe(products.length);
+  });
+
+  it("offers New in's filter only for types that have a new product, in the types' order", () => {
+    const offered = newInTypes().map((type) => type.slug);
+    const used = new Set(newIn.map((slug) => findProduct(slug)?.type));
+    expect(offered).toEqual(productTypes.map((type) => type.slug).filter((slug) => used.has(slug)));
+    expect(offered).toEqual(['coats', 'blazers', 'dresses', 'tops']);
+  });
+
+  it('gives every photo on a new-in card its own label', () => {
+    for (const slug of newIn) {
+      const labels =
+        findProduct(slug)
+          ?.photos.slice(0, 3)
+          .map(({ label }) => label.trim()) ?? [];
+      expect(labels.every(Boolean)).toBe(true);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
   });
 
   it('leaves types with no products out of shop by type', () => {
