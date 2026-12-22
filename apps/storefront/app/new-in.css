@@ -1,8 +1,13 @@
 @layer components {
   /* New in (components/new-in.tsx), ported from the mockup's shop section. */
+  /*
+   * A link lands with the headline just under the header, not at the top of the section's
+   * breathing room, which would leave a blank band on screen.
+   */
   .new-in {
-    padding-top: clamp(--spacing(16), 8vw, --spacing(30));
-    scroll-margin-top: --spacing(16);
+    --new-in-space: clamp(--spacing(16), 8vw, --spacing(30));
+    padding-top: var(--new-in-space);
+    scroll-margin-top: calc(--spacing(16) + --spacing(6) - var(--new-in-space));
   }
 
   .new-in__head {
