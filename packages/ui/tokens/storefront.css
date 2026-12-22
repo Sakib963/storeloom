@@ -11,6 +11,8 @@
 
   --ease-*: initial;
   --ease-door: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Slow at both ends, for a whole screen moving at once: the opening's logo and shutters. */
+  --ease-swing: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 /* Inline, because next/font sets these variables on <html>, not on :root in this file. */

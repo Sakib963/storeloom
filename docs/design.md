@@ -89,6 +89,7 @@ Approved values. In code they live in `packages/ui/tokens/`; change this table a
 | Page | `#ffffff` | Frame | `#eceff1` |
 | Corners | square | Action blue | `#2d5f8e` |
 | Easing | `cubic-bezier(.16, 1, .3, 1)` | Corners | 10px controls, 14px boxes |
+| Easing, whole screen | `cubic-bezier(.7, 0, .2, 1)` | | |
 
 Room colors are product data, not tokens: blue `#174a78`, yellow `#dcae12`, coral `#d9737b`,
 violet `#4d2f93`, rust `#86431f`, pink `#eeb3d6`. The shop's six signature room colors also live in

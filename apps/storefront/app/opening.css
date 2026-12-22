@@ -1,0 +1,71 @@
+@layer components {
+  /*
+   * Before the opening plays (components/opening.tsx): an empty white page with nothing jumping
+   * about. The head script sets `pre`; the opening adds `ready` as it starts and drops both at
+   * the end.
+   */
+  .pre .opening-fade,
+  .pre:not(.ready) .room-walk__say {
+    opacity: 0;
+  }
+
+  .pre .site-logo {
+    visibility: hidden;
+  }
+
+  .pre .room-walk__stage {
+    background: var(--color-page);
+  }
+
+  .pre .room-walk__stage::before {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    content: '';
+    background: var(--color-page);
+  }
+
+  .pre.ready .room-walk__stage::before {
+    display: none;
+  }
+
+  /*
+   * Only each room's first photo shows behind the shutters. The others are taken out of the
+   * page, not just hidden, so their lazy photos wait and leave the bandwidth to the first ones.
+   */
+  @media (min-width: 821px) {
+    .pre .room-walk__pan:not([data-opens-wide='true']) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .pre .room-walk__pan:not([data-opens-small='true']) {
+      display: none;
+    }
+  }
+
+  /* White strips over the rooms that fold open in pairs, away from each other. */
+  .opening-shutters {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .opening-shutters i {
+    flex: 1;
+    margin-right: -1px;
+    background: var(--color-page);
+    will-change: transform;
+  }
+
+  .opening-shutters i:nth-child(odd) {
+    transform-origin: 0 50%;
+  }
+
+  .opening-shutters i:nth-child(even) {
+    transform-origin: 100% 50%;
+  }
+}
