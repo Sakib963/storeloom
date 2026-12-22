@@ -46,8 +46,17 @@ The PR title becomes the commit on `main` (squash merge), so it matters most.
   changes made after it need a new yes.
 - **Screens:** leave the app running, open the page in the user's browser and give the link. Say
   plainly when there is little to see. **No screen:** name the files to read, or the result to check.
-- **Keep it cheap:** one look in the browser per change, only at the pages it touched. Use
-  `pnpm check:affected`, not full builds; CI builds the apps. Take screenshots only for layout work.
+- **Match the mockup.** The approved mockups live in `celora-mockups/` next to this repo.
+  1. Before building, read the mockup's code for the screen: its markup, styles and script.
+  2. Port it directly: same structure, sizes, timings, easing and order of events. Swap raw
+     values for tokens and text for messages, and change nothing else.
+  3. After each step, open the page and the mockup side by side at 1440x900 and 390x844, and
+     compare the still frames and the motion. Fix any gap before the next step.
+  4. If the port cannot match (a rule, a token or accessibility gets in the way), stop and ask.
+     List every difference you kept in the message that asks for the yes.
+- **Keep it cheap:** one look in the browser per change, only at the pages it touched (a mockup
+  port compares after each step instead). Use `pnpm check:affected`, not full builds; CI builds
+  the apps. Take screenshots only for layout work.
 - Never push to `main`. Never merge a PR yourself; the user merges.
 - One concern per branch and PR. Open the PR, give the user its link, and stop.
 - If `main` moved on, update the branch (`git pull origin main` on the branch) and push again.
