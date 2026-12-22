@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { routes, sections } from '../routes';
 import { DoorLogo } from './door-logo';
-import { NavLink } from './nav-link';
+import { HomeLink, NavLink } from './nav-link';
 import { PhoneMenu } from './phone-menu';
 
 const barLink = 'link-slide flex min-h-11 items-center font-semibold';
@@ -52,13 +52,13 @@ export function SiteHeader() {
         </nav>
       </div>
 
-      <Link
+      <HomeLink
         href={routes.home}
         aria-label={t('home', { shop: shop.name })}
         className="site-logo relative z-2 block"
       >
         <DoorLogo />
-      </Link>
+      </HomeLink>
 
       <ul className="opening-fade flex justify-end gap-6">
         {accountLinks.map((link) => (

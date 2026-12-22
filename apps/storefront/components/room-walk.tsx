@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { products, rooms } from '../demo/products';
 import { routes, sections } from '../routes';
-import { holdDuringGlide } from './nav-link';
+import { holdDuringGlide, returnHomeThrough } from './nav-link';
 import { formatPrice } from './price';
 import { RoomWalkDoors } from './room-walk-doors';
 import { RoomWalkPanels } from './room-walk-panels';
@@ -262,6 +262,10 @@ export function RoomWalk() {
       window.scrollTo({ top: walkTop + opening + start * rate + 2, behavior: 'smooth' });
     };
     controlsRef.current = { go, opening: () => current < opening * 0.5 };
+
+    // The logo brings back the opening screen through the first open room.
+    const atFirstRoom = () => (current = opening);
+    returnHomeThrough(signal, () => walkTop + opening, atFirstRoom);
 
     const roomOf = (target: EventTarget | null) => {
       const pan = target instanceof Element ? target.closest<HTMLElement>('.room-walk__pan') : null;
