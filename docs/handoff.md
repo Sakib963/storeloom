@@ -5,25 +5,26 @@ Overwritten at the end of every session (skill: `storeloom-handoff`). 30 lines m
 ## Last session
 - Date: 2026-12-22
 - Tool and role: Claude (Tech Lead and Frontend Developer)
-- Done: H6 New in merged (#16): cards, filter, automatic turning with a pause button, header
-  links that glide without changing the URL, and the `--tracking-display` token.
-- Done (this branch, `fix/storefront-new-in-landing`): a header link lands with the New in
-  headline just under the header, not on the section's blank top padding (`scroll-margin-top`
-  in `app/new-in.css`).
-- Done: the room walk holds its frame while a header link glides past it and catches up out of
-  sight when the scroll ends or the visitor scrolls (`holdDuringGlide` in `components/nav-link.tsx`).
-  The walk's listeners share one `AbortController`, keeping the file under 300 lines.
-- Done: favicon `app/icon.svg`, the door C from the mockup; white on dark tab bars.
-- Check: `pnpm check:affected` (lint, types, 61 storefront tests) and `pnpm check:repo` passed.
-  Landing checked in the browser; the held frame is not visible in the agent's hidden tab.
+- Branch: `feat/storefront-shop-by-type`, holding the logo fix and H7 (user, 2026-12-22).
+- Done: the logo on the homepage brings back the opening screen. From below the first room it
+  cuts to that room, then glides up so the rooms close into the opening (`HomeLink` and
+  `returnHomeThrough` in `components/nav-link.tsx`). From other pages it navigates home.
+- Done: H7 Shop by type, ported from the mockup's `.kinds` section (`components/shop-by-type.tsx`,
+  `app/shop-by-type.css`). Stocked types only (D-052), counts from the data, links to
+  `/collections/[slug]`. Pointing at or focusing a name slides its photo in and turns the
+  section to the type's wall and ink. On screen, the types loop every 4.2 s with a countdown
+  line; hover or focus holds, the pause button stops it. New in now shares `useMayTurn` and
+  `PauseButton` (`components/turning.tsx`); message keys `photosPause`, `photosPlay`.
+- Check: `pnpm check:affected` (lint, types, 61 tests) and `pnpm check:repo` passed. Compared at
+  1440x900 and 390x844; loop, hold and pause checked in a visible tab.
 
 ## State
-- The fix is in review as a PR. From other pages the URL keeps `#new-in`: removing it makes
-  Next.js scroll again.
+- Not committed: waiting for a yes (D-050). Then two commits (logo fix, H7) and one PR.
+- A photo loads on its first hover, so it can slide in before it arrives, as in the mockup.
 
 ## Next
-1. User merges the fix PR, then `git switch main && git pull`.
-2. H7 Shop by type: write its steps in `docs/plan.md` and get a yes (D-051).
+1. User checks the logo and Shop by type, says yes; commit, push, open the PR.
+2. H8 What Celora stands for: write its steps in `docs/plan.md` and get a yes (D-051).
 
 ## Open questions for the user
 - None blocking.

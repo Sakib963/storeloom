@@ -2,6 +2,7 @@
 @import '@storeloom/ui/tokens/storefront.css';
 @import './rooms.css';
 @import './new-in.css';
+@import './shop-by-type.css';
 @import './opening.css';
 
 @layer base {
@@ -33,6 +34,32 @@
 }
 
 @layer components {
+  /* Pauses photos that change on their own (WCAG 2.2.2); components/turning.tsx. */
+  .pause-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: --spacing(11);
+    height: --spacing(11);
+    margin-right: calc(--spacing(3) * -1);
+  }
+
+  .pause-button svg {
+    width: --spacing(5);
+    height: --spacing(5);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  /* Nothing turns with reduced motion, so there is nothing to pause. */
+  @media (prefers-reduced-motion: reduce) {
+    .pause-button {
+      display: none;
+    }
+  }
+
   /*
    * Hover underline that slides in from the left and leaves to the right. Drawn as a background
    * on the inner text span, so it sits under the words and follows them when they wrap.

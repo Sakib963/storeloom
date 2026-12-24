@@ -1,29 +1,19 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { findProduct, newIn, newInTypes, type ProductTypeSlug } from '../demo/products';
 import { sections } from '../routes';
 import { anglesPerCard, NewInCard, type Turn } from './new-in-card';
 import { useSectionLanding } from './nav-link';
 import { nextTurn } from './new-in-turns';
+import { PauseButton, useMayTurn } from './turning';
 
 const cards = newIn.flatMap((slug) => findProduct(slug) ?? []);
 const types = newInTypes();
 
 /** Time between one card turning and the next, so each card rests for a whole round. */
 const turnEvery = 1600;
-
-const reducedMotion = '(prefers-reduced-motion: reduce)';
-function subscribeMotion(onChange: () => void) {
-  const query = window.matchMedia(reducedMotion);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-}
-function subscribeVisibility(onChange: () => void) {
-  document.addEventListener('visibilitychange', onChange);
-  return () => document.removeEventListener('visibilitychange', onChange);
-}
 
 /**
  * New in: four across, two on phones, ported from the mockup's shop section. The server HTML
@@ -36,30 +26,10 @@ export function NewIn() {
   useSectionLanding(sections.newIn);
   const [turns, setTurns] = useState<Record<string, Turn>>({});
   const [playing, setPlaying] = useState(true);
-  const [inView, setInView] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const held = useRef<string | null>(null);
   const next = useRef(0);
-  const motion = useSyncExternalStore(
-    subscribeMotion,
-    () => !window.matchMedia(reducedMotion).matches,
-    () => false,
-  );
-  const pageShown = useSyncExternalStore(
-    subscribeVisibility,
-    () => document.visibilityState === 'visible',
-    () => false,
-  );
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(!!entry?.isIntersecting), {
-      threshold: 0.2,
-    });
-    observer.observe(grid);
-    return () => observer.disconnect();
-  }, []);
+  const mayTurn = useMayTurn(gridRef);
 
   const turnable = useMemo(
     () =>
@@ -73,7 +43,7 @@ export function NewIn() {
   );
 
   useEffect(() => {
-    if (!playing || !inView || !pageShown || !motion) return;
+    if (!playing || !mayTurn) return;
     const timer = window.setInterval(() => {
       const step = next.current;
       next.current += 1;
@@ -83,7 +53,7 @@ export function NewIn() {
       });
     }, turnEvery);
     return () => window.clearInterval(timer);
-  }, [playing, inView, pageShown, motion, turnable]);
+  }, [playing, mayTurn, turnable]);
 
   return (
     <section id={sections.newIn} className="new-in">
@@ -105,16 +75,7 @@ export function NewIn() {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="new-in__pause"
-            aria-label={playing ? t('newInPause') : t('newInPlay')}
-            onClick={() => setPlaying((value) => !value)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {playing ? <path d="M8 5v14M16 5v14" /> : <path d="M7 4.5v15l12-7.5z" />}
-            </svg>
-          </button>
+          <PauseButton playing={playing} onToggle={() => setPlaying((value) => !value)} />
         </div>
       </div>
       <div className="new-in__grid" ref={gridRef}>

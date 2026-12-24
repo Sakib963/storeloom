@@ -13,8 +13,10 @@
     "newInLink": "{product}, {price}",
     "newInViews": "Views of {product}",
     "newInSizes": "Sizes {from} to {to}",
-    "newInPause": "Pause the photos",
-    "newInPlay": "Play the photos"
+    "photosPause": "Pause the photos",
+    "photosPlay": "Play the photos",
+    "typesSection": "Shop by type",
+    "typeLink": "{type}, {count, plural, one {# piece} other {# pieces}}"
   },
   "header": {
     "home": "{shop}, home",

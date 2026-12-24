@@ -34,10 +34,34 @@ photos are static files in the storefront until Phase 3 connects them.
 | H4 | Rooms: five rooms, the headline, the sideways walk, the plain list for reduced motion | done (#13) |
 | H5 | Opening: the door into the C, under 3 s, once per visit, skippable | done (#15) |
 | H6 | New in: four across, two on phones, photo labels that change the photo (D-053) | done (#16) |
-| H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | open |
+| H7 | Shop by type: the large list that changes the photo and wall color, stocked types only (D-052) | review |
 | H8 | What Celora stands for: the opening line and three sliding photos | open |
 | H9 | Footer doors that spell Celora, and the cookie strip | open |
 | H10 | Quality pass: Lighthouse 95, axe, layout shift, bundle budget (D-037) | open |
+
+### H7 proposal
+A direct port of the `.kinds` section of `celora-mockups/home.html` (markup, styles and the type
+script), on branch `feat/storefront-shop-by-type`. The logo fix below ships on the same branch,
+as its own commit (user, 2026-12-22).
+0. **Logo.** On the homepage the logo takes the visitor back to the opening screen: from below
+   the first room it cuts to that room, then glides up so the rooms close into the opening.
+   From other pages it navigates home as before (user, 2026-12-22).
+1. **Section.** Under New in: the large type names on the left, a photo on the right (1.15fr to
+   1fr); on phones the photo sits on top. The section label goes through `next-intl`.
+2. **List.** One link per type with products (`stockedProductTypes`, D-052), in the types'
+   order, with its product count, to `/collections/[slug]`.
+3. **Changing the photo.** Pointing at or focusing a name lights it and nudges it right, slides
+   that type's photo over the last one, and turns the section to the type's wall and ink, with
+   the mockup's timings and easing. The first type shows on load.
+4. **Photos.** `next/image`, lazy, sized for the photo's column. Reduced motion: no slide, no
+   nudge, colors change at once.
+5. **Turning on their own** (user, 2026-12-22). While the section is on screen and the tab is
+   open, the next type turns in every 4.2 s, in a loop, slower and softer than a hover, with a
+   line under the name counting down. Pointing at or focusing the list or photo holds it; a
+   pause and play button under the names stops it (WCAG 2.2.2), shared with New in
+   (`components/turning.tsx`). Reduced motion: no turning, no button.
+6. **Checks.** The existing tests cover stocked types, their order and counts. Server HTML lists
+   every type before any script. `pnpm check:affected`, then show before commit (D-050).
 
 ### H6 proposal
 A direct port of the `.shop` section of `celora-mockups/home.html` (markup, `.hd`, `.filt`,
